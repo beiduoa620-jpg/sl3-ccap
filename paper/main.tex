@@ -1,0 +1,1979 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amssymb,enumitem,needspace}
+\usepackage[mathscr]{eucal}
+\usepackage[pdftex,pagebackref,bookmarksnumbered,bookmarksopen,colorlinks,citecolor=blue,linkcolor=blue]{hyperref}
+
+\textwidth=14.5cm
+\textheight=21cm
+\hoffset=-0.32truein
+\voffset=-0.1truein
+
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}%
+  {\parindent}{\medskipamount}{-\fontdimen2\font}%
+  {\normalfont\itshape}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newlist{theoremitems}{enumerate}{1}
+\setlist[theoremitems]{label=\textup{(\roman*)},ref=(\roman*),leftmargin=2.3em,topsep=.3em,itemsep=.4em,parsep=0pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\VN}{\mathrm{VN}}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\AP}{\mathrm{AP}^{\mathrm{Schur}}_{p,\cb}}
+\newcommand{\trp}{\mathsf T}
+\newcommand{\htg}{\mathsf h}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ampt}{\Tr_n\otimes\tau}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\newcommand{\Sch}{\mathrm{Schur}}
+\newcommand{\sph}{\mathbb S^2}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\TT}{\mathbb T}
+\setlength{\emergencystretch}{3em}
+\pdfstringdefDisableCommands{\def\\{ }}
+\hypersetup{
+  pdftitle={Completely contractive approximation on noncommutative
+  Lp-spaces of SL(3) lattices},
+  pdfauthor={Xudong Lai and Siyu Liu},
+  pdfsubject={Noncommutative Lp-spaces and operator space approximation properties}
+}
+
+\begin{document}
+
+\author{Xudong Lai and Siyu Liu}
+
+\address{Xudong Lai:
+Institute for Advanced Study in Mathematics\\
+Harbin Institute of Technology\\
+Harbin
+150001\\
+China;
+Zhengzhou Advanced Research Institute\\
+Harbin Institute of Technology\\
+Zhengzhou
+450000\\
+China}
+\email{xudonglai@hit.edu.cn\ xudonglai@mail.bnu.edu.cn}
+
+\address{Siyu Liu:
+Institute for Advanced Study in Mathematics\\
+Harbin Institute of Technology\\
+Harbin
+150001\\
+China}
+\email{syliu@stu.hit.edu.cn\ siyulliu@icloud.com}
+
+\title[Completely contractive approximation for $\mathrm{SL}_3$ lattices]{Completely contractive approximation on noncommutative \(L^p\)-spaces of \(\mathrm{SL}_3\) lattices}
+
+\subjclass[2020]{Primary 46L07. Secondary 46L52, 43A22, 46L36, 47B10.}
+
+\keywords{Noncommutative $L^p$-spaces, completely contractive approximation
+property, completely bounded approximation property, Fourier multipliers,
+Schur multipliers, higher rank lattices, group factors.}
+
+\begin{abstract}
+De la Salle asked whether~$L^p(\VN(\SL_3(\Z)))$ has the completely bounded approximation property (CBAP) for some~$p\in(2,4]$.
+We prove that it has the completely contractive approximation property (CCAP) for every such~$p$.
+More generally, let~$F$ be a non-discrete local field and~$\Gamma$ a lattice in~$\SL_3(F)$.
+For~$1<p<\infty$, the approximation properties of~$L^p(\VN(\Gamma))$ satisfy
+\begin{equation*}
+  \mathrm{OAP}
+  \quad\Longleftrightarrow\quad \mathrm{CBAP}
+  \quad\Longleftrightarrow\quad \mathrm{CCAP}
+  \quad\Longleftrightarrow\quad 4/3\le p\le4\,,
+\end{equation*}
+where OAP denotes the operator space approximation property.
+For every discrete subgroup~$\Gamma$ of~$\SL_3(F)$, we establish the CCAP of~$L^p(\VN(\Gamma))$ throughout this range using a single sequence of finitely supported Fourier multipliers.
+As a consequence, we obtain that $\SL_3(F)$ has the completely bounded Schur approximation property $\AP$ if and only if $4/3\le p\le4$. 
+Applying our approximation theorem at~$p=4$, we show that the group factors~$\VN(\SL_3(\Z))$ and~$\VN(\PSL_r(\Z))$ are not stably isomorphic for any integer~$r\ge5$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For which exponents~$1<p<\infty$ does~$L^p(\VN(\SL_3(\Z)))$ have the completely bounded approximation property (CBAP)? At~$p=2$, orthogonal projections onto finite sets of Fourier modes converge strongly to the identity as the finite sets increase to the whole group. Lafforgue and de la Salle~\cite[Theorem~B]{LdS} proved that the CBAP fails for~$p<4/3$ and~$p>4$. De la Salle asked whether the CBAP holds for even one~$p\in(2,4]$~\cite[Question~2.11]{HDR}.
+
+We obtain the exact range
+\begin{equation*}
+  \big\{p\in(1,\infty): L^p(\VN(\SL_3(\Z)))\text{ has the CBAP}\big\}=[4/3,4]\,.
+\end{equation*}
+For every~$p$ in this interval, the same sequence of finitely supported Fourier multipliers converges pointwise in~$L^p$-norm to the identity. Each multiplier has completely bounded norm one.
+
+For a finite factor~$\M$, the set of~$p\in(1,\infty)$ for which~$L^p(\M)$ has the CBAP is an isomorphism invariant. Indeed, a normal $*$-isomorphism preserves the normalized trace and hence the~$L^p$-norms at every matrix level. In the examples for which de la Salle~\cite[\S2.2.2]{HDR} recorded the exact range, this set was either~$\{2\}$ or~$(1,\infty)$. We use the CCAP at~$p=4$ to distinguish group factors of different ranks (Corollary~\ref{cor:embedding}).
+
+\subsection{Main results}
+
+An operator space~$E$ has the CBAP if a net of finite-rank linear maps~$T_i\colon E\to E$ satisfies~$\sup_i\|T_i\|_{\cb}<\infty$ and~$\|T_i X-X\|\to0$ for each~$X\in E$. If one can take~$\sup_i\|T_i\|_{\cb}\le1$, then~$E$ has the completely contractive approximation property (CCAP).
+
+For a discrete group~$\Gamma$, let~$\VN(\Gamma)$ be its group von Neumann algebra with the canonical trace. For~$u\colon\Gamma\to\C$, the Fourier multiplier~$T_u\colon\C[\Gamma]\to\C[\Gamma]$ is the linear map defined on the left regular unitaries by~$T_u(\lambda_g)=u(g)\lambda_g$, $g\in\Gamma$. For~$1\le p<\infty$, we write~$\|T_u\|_{\cb}$ for the completely bounded norm of~$T_u$ on~$L^p(\VN(\Gamma))$ (see Section~\ref{subsec:amplification}, especially~\eqref{eq:amplification}).
+
+Let~$F$ be a non-discrete local field and~$G=\SL_3(F)$. On~$F^3$ we use the Euclidean norm for~$F=\R,\C$ and the maximum norm otherwise, with the normalization of Section~\ref{subsec:local-fields}. Let~$K=\{k\in G:\|kv\|=\|v\|\text{ for all }v\in F^3\}$. Using the induced operator norm, define~$\htg\colon G\to[0,\infty)$ by
+\begin{equation*}
+        \htg(g)=\log\big(\|g\|_{\op}\|g^{-1}\|_{\op}\big)\qquad(g\in G)\,.
+\end{equation*}
+
+\begin{mainthm}\label{thm:main}
+Let~$\Gamma$ be a discrete subgroup of~$\SL_3(F)$ and put~$H=\Gamma\cap K$. There is a sequence of finitely supported functions~$u_n\colon\Gamma\to[0,1]$, $n\ge1$, symmetric under inversion and bi-invariant under~$H$, such that
+\begin{equation*}
+    u_n|_H=1\,,\quad \lim_{n\to\infty}u_n(g)=1\,(g\in\Gamma)\,,\qquad
+    \|T_{u_n}\|_{\cb}=1\ \text{on }L^p(\VN(\Gamma))\quad(4/3\le p\le4)\,.
+\end{equation*}
+There are constants~$C_F>0$ depending only on~$F$ and~$C_{\Gamma,F}>0$ depending only on~$\Gamma$ and~$F$ such that we can choose~$(u_n)_{n\ge1}$ to satisfy, for all~$n\ge1$ and~$g\in\Gamma$,
+\begin{equation}\label{eq:rate}
+  \begin{aligned}
+    \supp u_n &\subseteq\{g:\htg(g)\le n+C_F\}\,,\\
+    1-u_n(g) &\le C_{\Gamma,F}\big(\htg(g)(n+1)^{-2/3}+e^{-n}\big)\,.
+  \end{aligned}
+\end{equation}
+In particular,~$L^p(\VN(\Gamma))$ has the CCAP for~$4/3\le p\le4$.
+\end{mainthm}
+
+Suppose now that~$\Gamma$ is a lattice in~$G$, that is, a discrete subgroup of finite covolume. By~\cite{LdS}, if~$1<p<\infty$ and~$L^p(\VN(\Gamma))$ has the operator space approximation property (OAP), then~$4/3\le p\le4$. We recall the definition of the OAP in Section~\ref{sec:applications}.
+
+\begin{maincor}\label{cor:classification}
+Let~$\Gamma$ be a lattice in~$\SL_3(F)$ and let~$1<p<\infty$. The following are equivalent.
+\begin{theoremitems}
+  \item $L^p(\VN(\Gamma))$ has the OAP.
+  \item $L^p(\VN(\Gamma))$ has the CBAP.
+  \item $L^p(\VN(\Gamma))$ has the CCAP.
+  \item $4/3\le p\le4$.
+\end{theoremitems}
+\end{maincor}
+
+For~$1<p<\infty$, Corollary~\ref{cor:classification} shows that~$L^p(\VN(\SL_3(\Z)))$ has the OAP exactly when~$4/3\le p\le4$. This answers both parts of de la Salle's question~\cite[Question~1.1, $d=2$]{Kakeya}. For a discrete group~$\Gamma$, the Haagerup--Kraus approximation property is equivalent to the OAP of its reduced group $C^*$-algebra, the operator norm closure of the group algebra in the left regular representation. The Haagerup--Kraus approximation property of~$\Gamma$ implies the OAP of~$L^p(\VN(\Gamma))$ for every~$1<p<\infty$~\cite[\S1 and Theorem~1.1]{JungeRuan}. Lafforgue and de la Salle~\cite[Theorem~C]{LdS} proved that~$\SL_3(\Z)$ fails the Haagerup--Kraus approximation property.
+
+For~$L^p(\VN(\SL_3(\Z)))$ the equivalence of the OAP, the CBAP and the CCAP at a fixed~$1<p<\infty$ was known. Junge and Ruan~\cite[Proposition~4.3]{JungeRuan} proved this equivalence for~$L^p(\M)$ whenever~$\M$ is a von Neumann algebra with a faithful normal tracial state and the quotient weak expectation property (QWEP). A $C^*$-algebra has the QWEP if it is a quotient of a $C^*$-algebra with Lance's weak expectation property. Reduction modulo primes separates the elements of~$\SL_3(\Z)$, so the group is residually finite and its von Neumann algebra has the QWEP~\cite[discussion preceding Proposition~5.2]{JungeRuan}.
+
+Parcet~\cite[Problem~3.3]{Parcet} asked whether the Fourier critical index~$p_n$ exceeds two for every integer~$n\ge3$. For~$n=3$, the index~$p_3$ is the supremum of the exponents~$2<p<\infty$ for which there are finitely supported symbols~$u_j\colon\SL_3(\Z)\to\C$ with~$u_j\to1$ pointwise and~$\sup_j\|T_{u_j}\|_{\cb}<\infty$ on~$L^p(\VN(\SL_3(\Z)))$. Since~$T_{u_j}X\to X$ for every Fourier polynomial~$X$, uniform boundedness and density give convergence in~$L^p$-norm for every~$X\in L^p(\VN(\SL_3(\Z)))$. Each~$T_{u_j}$ has finite rank, so~$L^p(\VN(\SL_3(\Z)))$ has the CBAP. Thus Theorem~\ref{thm:main} and Corollary~\ref{cor:classification} give~$p_3=4$, with the supremum attained.
+
+\subsection{An application to group factors}
+
+For each integer~$r\ge3$ write~$\PSL_r(\Z)$ for the quotient of~$\SL_r(\Z)$ by its center. De la Salle observed that a positive answer to his CBAP question would distinguish the group factors of~$\SL_3(\Z)$ and~$\PSL_r(\Z)$ for sufficiently large~$r$~\cite[discussion following Question~2.12]{HDR}.
+
+We prove that the group factors are not even stably isomorphic for~$r\ge5$. Let~$\Lambda$ be the kernel of reduction modulo three on~$\SL_r(\Z)$. It embeds in~$\PSL_r(\Z)$, and the obstruction of de Laat and de la Salle~\cite[Theorem~4.1]{dLdS} implies that~$L^4(\VN(\Lambda))$ fails the OAP (see~\eqref{eq:obstruction}). An embedding as in Corollary~\ref{cor:embedding} would imply that~$L^4(\VN(\Lambda))$ has the CCAP by Theorem~\ref{thm:main}, since the CCAP on~$L^4$ passes to finite matrix amplifications, corners and von Neumann subalgebras with the induced trace (Lemma~\ref{lem:inherit}).
+
+We call two von Neumann algebras stably isomorphic if they become normally $*$-isomorphic after tensoring each with~$B(\ell^2(\N))$, where~$\N=\{1,2,\ldots\}$.
+
+\begin{maincor}\label{cor:embedding}
+Let~$\Gamma$ be a discrete subgroup of~$\SL_3(F)$. For integers~$r\ge5$ and~$l\ge1$ there is no normal injective $*$-homomorphism
+\begin{equation*}
+             \VN(\PSL_r(\Z))\longrightarrow M_l(\C)\bar\otimes\VN(\Gamma)\,.
+\end{equation*}
+In particular,~$\VN(\SL_3(\Z))$ and~$\VN(\PSL_r(\Z))$ are not stably isomorphic for~$r\ge5$.
+\end{maincor}
+
+\subsection{Fourier and Schur approximation}
+
+The obstruction to the OAP in~\cite{LdS} comes from a necessary condition on Schur multipliers. For a bounded continuous function~$v\colon G\to\C$, the Schur multiplier~$M_{\check v}$ multiplies integral kernels on~$G\times G$ by~$\check v(x,y)=v(x^{-1}y)$. For~$1\le p\le\infty$ write~$\|\check v\|_{\cb MS^p(L^2(G))}$ for its completely bounded norm on the Schatten class~$S^p(L^2(G))$. Define
+\begin{equation*}
+  \Lambda^{\Sch}_{p,\cb}(G)
+       =\inf_{(v_i)}\sup_i\|\check v_i\|_{\cb MS^p(L^2(G))}\,,
+\end{equation*}
+where the infimum runs over nets in the Fourier algebra~$A(G)$ converging to one uniformly on compact sets. We say that~$G$ has~$\AP$ if~$\Lambda^{\Sch}_{p,\cb}(G)<\infty$. We use the same definitions for countable discrete groups with counting measure (Section~\ref{sec:applications}).
+
+For a countable discrete group~$\Gamma$ and~$1<p<\infty$, Lafforgue and de la Salle~\cite[Corollary~3.13]{LdS} proved that
+\begin{equation*}
+   L^p(\VN(\Gamma))\text{ has the OAP}
+   \quad\Longrightarrow\quad
+   \Lambda^{\Sch}_{p,\cb}(\Gamma)=1\,.
+\end{equation*}
+For a lattice~$\Gamma$ in~$G$, one has~$\Lambda^{\Sch}_{p,\cb}(\Gamma)=\Lambda^{\Sch}_{p,\cb}(G)$ by~\cite[Theorem~2.5]{LdS}. The estimates of~\cite{LdS} give~$\Lambda^{\Sch}_{p,\cb}(G)=\infty$ outside~$[4/3,4]$ (see~\eqref{eq:oldobstruction}).
+
+In the first version of this paper~\cite[Theorem~1.1 and Corollaries~1.2--1.3]{LL}, we used point--line incidence in the projective plane to prove Schur approximation throughout~$[4/3,4]$ and to construct individual multipliers with this exact range of boundedness. This answered de la Salle's Schur question~\cite[Question~2.12]{HDR}. The OAP question for~$\SL_3(\Z)$, left open in~\cite[Question~5.5]{LL}, is settled here by Corollary~\ref{cor:classification}.
+
+The difficulty in passing from Schur to Fourier approximation can be seen already for a single symbol. For a countable discrete group~$\Gamma$ and~$u\colon\Gamma\to\C$, the discrete case of~\eqref{eq:transfer} gives
+\begin{equation*}
+   \|\check u\|_{\cb MS^p(\ell^2(\Gamma))}
+          \le\|T_u\|_{\cb}\qquad(1<p<\infty)
+\end{equation*}
+whenever~$T_u$ is completely bounded on~$L^p(\VN(\Gamma))$. On a free group~$\Gamma$ there are symbols~$u$ for which~$M_{\check u}$ is completely bounded on~$S^4(\ell^2(\Gamma))$ but~$T_u$ is unbounded on~$L^4(\VN(\Gamma))$~\cite[Theorem~B2]{GPPW}. The question raised in~\cite[Remark~3.4]{Parcet} is whether Schur approximation implies Fourier approximation, possibly with different symbols.
+
+We prove complete contractivity of the Fourier multipliers in~\eqref{eq:intro-sector} directly by computing fourth moments in the group trace. In~\eqref{eq:transfer} we compare the Fourier multiplier on~$G$ with the discrete topology to the Schur multiplier on~$S^p(L^2(G))$ for Haar measure. We then average translates of compactly supported symbols on~$G$ to obtain the functions~$\phi_j$ in Corollary~\ref{cor:schur}.
+
+\begin{maincor}\label{cor:schur}
+Let~$G=\SL_3(F)$ and~$1\le p\le\infty$. Then~$G$ has~$\AP$ if and only if~$4/3\le p\le4$. More precisely, for every lattice~$\Gamma$ in~$G$,
+\begin{equation*}
+    \Lambda^{\Sch}_{p,\cb}(G)=\Lambda^{\Sch}_{p,\cb}(\Gamma)
+      =\begin{cases}
+         1&\text{if }4/3\le p\le4\,,\\
+         +\infty&\text{otherwise}\,.
+       \end{cases}
+\end{equation*}
+There are functions~$\phi_j\in A(G)\cap C_c(G)$, $j\in\N$, taking values in~$[0,1]$ and eventually equal to one on every compact subset of~$G$, such that
+\begin{equation*}
+            \sup_{4/3\le p\le4}\|\check\phi_j\|_{\cb MS^p(L^2(G))}\le1+1/j\,.
+\end{equation*}
+\end{maincor}
+
+For~$G=\SL_3(\R)$, Parcet~\cite[Conjecture~3.5]{Parcet} relates the critical Schur exponent to Bochner--Riesz means in dimension two, the real rank of~$G$. The symbols~$\phi_j$ in Corollary~\ref{cor:schur} give Schur approximation at the predicted endpoint~$p=4$, and~\cite[Proposition~5.1]{LdS} excludes~$p>4$ even for symbols in~$C_0(G)$.
+
+For~$1<p<\infty$ and~$\delta>0$, Carleson and Sj\"olin~\cite[pp.~287--288]{CarlesonSjolin} show that~$\xi\mapsto(1-|\xi|^2)_+^\delta$ is a Fourier multiplier on~$L^p(\R^2)$ if and only if~$\delta>2|1/p-1/2|-1/2$. The inequality~$\delta>2|1/p-1/2|-1/2$ holds for every~$\delta>0$ exactly when~$4/3\le p\le4$.
+For such~$p$, the first author~\cite[Theorem~1.1]{LaiBR} proved $L^p$-convergence of Bochner--Riesz means of every positive order on two-dimensional quantum tori.
+
+For~$4<p<\infty$, the critical order~$1/2-2/p$ also appears as a H\"older exponent on the unit sphere~$\sph\subset\R^3$ with normalized surface measure. For~$h\in C([-1,1])$ set~$B_h(\xi,\eta)=h(\ip{\xi}{\eta})$ for~$\xi,\eta\in\sph$. By~\eqref{eq:sphere-holder}, if~$M_{B_h}$ is bounded on~$S^p(L^2(\sph))$, then~$|h(0)-h(t)|=O(|t|^{1/2-2/p})$ as~$t\to0$. Proposition~\ref{prop:sphere-modulus} gives an even continuous~$h\colon[-1,1]\to[0,1]$ with
+\begin{equation*}
+             h(0)-h(t)\asymp\frac{1}{\log\log(1/|t|)}\qquad(t\to0)
+\end{equation*}
+for which~$M_{B_h}$ is completely bounded throughout~$[4/3,4]$. Since~$h(0)-h(t)$ decays more slowly than~$|t|^\alpha$ for every~$\alpha>0$, the estimate~\eqref{eq:sphere-holder} fails for every~$4<p<\infty$. Interpolation with~$S^2$ excludes~$p=\infty$ and duality excludes~$1\le p<4/3$. Corollary~\ref{cor:slow-group} gives an example on~$\SL_3(\R)$ whose Schur multiplier is bounded exactly for~$4/3\le p\le4$.
+
+\subsection{Why the fourth power and dimension three}
+
+For the real symbols in Theorem~\ref{thm:main}, complete contractivity at~$p=4$ gives the whole interval~$[4/3,4]$ by trace duality and interpolation. We first construct a semigroup on~$L^4$ and then use complex times to obtain finite support.
+
+Let~$V$ be a random unit vector in~$F^3$ with isometry-invariant law. Define~$\psi\colon G\to[0,\infty)$ by
+\begin{equation*}
+   \psi(g)=\E\log\|gV\|+\E\log\|g^{-1}V\|\qquad(g\in G)\,.
+\end{equation*}
+By Theorem~\ref{thm:geometry}, $\htg-C_F\le\psi\le\htg$ and, for every subgroup~$\Gamma\subseteq G$ with the discrete topology, we have on~$L^4(\VN(\Gamma))$
+\begin{equation}\label{eq:intro-sector}
+   \|T_{\exp(-\zeta\psi|_\Gamma)}\|_{\cb}=1
+      \qquad\big(\zeta\in\C,\ \Rea\zeta\ge0,\ |\Ima\zeta|\le\sqrt3\,\Rea\zeta\big)\,.
+\end{equation}
+The half-angle~$\pi/3$ is optimal whenever~$\psi|_\Gamma$ is nonzero (Remark~\ref{rem:sharp}).
+
+\paragraph{The fourth moment.}
+For~$\zeta=0$ the multiplier in~\eqref{eq:intro-sector} is the identity. Fix a nonzero~$\zeta$ in the sector of~\eqref{eq:intro-sector} and a Fourier polynomial~$X$ with coefficients in~$M_n(\C)$, $n\in\N$. To prove~\eqref{eq:intro-sector} we show that
+\begin{equation*}
+ t\longmapsto\|X(t)\|_4^4,\qquad
+ X(t)=(\id_{M_n}\otimes T_{\exp(-t\zeta\psi|_\Gamma)})X
+\end{equation*}
+is nonincreasing on~$[0,\infty)$. Write~$Y_{xz}$ for the~$(x,z)$ block of~$X(t)$ in the basis~$(\delta_{x^{-1}})_{x\in\Gamma}$. For~$x,y,z,w\in\Gamma$ put
+\begin{equation*}
+   W(x,y;z,w)=\Tr_n(Y_{xz}Y_{yz}^*Y_{yw}Y_{xw}^*)\,.
+\end{equation*}
+For fixed rows~$x,y$, the matrix~$[W(x,y;z,w)]_{z,w}$ is the Gram matrix of~$(Y_{xz}Y_{yz}^*)_z$ for the Hilbert--Schmidt inner product. By cyclicity of~$\Tr_n$, for fixed columns~$z,w$ the matrix~$[W(x,y;z,w)]_{x,y}$ is the Gram matrix of~$(Y_{xw}^*Y_{xz})_x$. The group trace gives~$\|X(t)\|_4^4=\sum_{y,z,w\in\Gamma}W(e,y;z,w)$ by~\eqref{eq:trace}. For~$x,y\in\Gamma$, Lemma~\ref{lem:rectangle} gives positive semidefinite kernels~$C_{xy}\colon\Gamma\times\Gamma\to\C$ such that
+\begin{equation*}
+ -\frac{d}{dt}W(x,y;z,w)
+ =\big(C_{xy}(z,w)+C_{zw}(x,y)\big)W(x,y;z,w)\,.
+\end{equation*}
+In the sum involving~$C_{zw}(x,y)$, simultaneous left translation by~$z^{-1}$ fixes the first column at~$e$ and leaves both rows free. The two Gram representations then express both sums in~\eqref{eq:two-sums} as sums of squared norms.
+
+\paragraph{A determinant kernel.}
+Write~$\ell(x,y)=\psi(x^{-1}y)$ for~$x,y\in\Gamma$. Proposition~\ref{prop:criterion} reduces~\eqref{eq:intro-sector} to finding a symmetric function~$D\colon\Gamma^3\to\R$, invariant under simultaneous left translation, such that~$D(x,y,y)=\ell(x,y)$ and the kernel
+\begin{equation*}
+   k_x(y,z)=\ell(x,y)+\ell(x,z)-D(x,y,z)\qquad(x,y,z\in\Gamma)
+\end{equation*}
+is positive semidefinite in~$y,z$ for each~$x$. By symmetry of~$D$, the terms involving~$D$ cancel in~$C_{xy}(z,w)+C_{zw}(x,y)$ (Lemma~\ref{lem:rectangle}).
+
+The classical choice~$D(x,y,z)=\tfrac12(\ell(x,y)+\ell(y,z)+\ell(z,x))$ would require~$\psi|_\Gamma$ to be conditionally negative definite. On~$\SL_3(\Z)$, Kazhdan's property~(T) implies that every real, symmetric conditionally negative definite function vanishing at the identity is bounded, whereas~$\psi$ is unbounded. We can change~$D$ on triples of distinct points while preserving the cancellation.
+
+Let~$U,V,W$ be independent random unit vectors in~$F^3$ with isometry-invariant law. For~$x,y,z\in G$ we consider
+\begin{equation*}
+   \E\log|\det(xU,yV,zW)|\,.
+\end{equation*}
+The expectation is symmetric in~$x,y,z$ because~$U,V,W$ are identically distributed and independent. Since~$\det x=1$, we can multiply all three columns by~$x^{-1}$. By~\eqref{eq:area}, averaging in~$U$ then gives~$\log\|x^{-1}yV\wedge x^{-1}zW\|$ up to a constant. With~$v=x^{-1}yV$ and~$w=x^{-1}zW$, the angular part is~$c(v,w)=\log(\|v\|\|w\|/\|v\wedge w\|)$. The centered kernel~$K_x(y,z)=\E c(v,w)-\E c(V,W)$ in~\eqref{eq:center} is positive semidefinite. Let~$D_0$ be the determinant average normalized to vanish at~$(e,e,e)$ as in~\eqref{eq:det}. With~$g^\vee=(g^{-1})^\trp$ we obtain
+\begin{equation*}
+ D(x,y,z)=D_0(x,y,z)+D_0(x^\vee,y^\vee,z^\vee),\qquad
+ D(x,y,y)=\ell(x,y)\,.
+\end{equation*}
+
+\paragraph{Finite support.}
+Now suppose~$\Gamma$ is discrete in~$G$. The symbols~$e^{-t\psi}$ approach one as~$t\downarrow0$, but the counting estimate~\eqref{eq:count} guarantees~$\sum_{g\in\Gamma}e^{-t\psi(g)}<\infty$ only for sufficiently large~$t$. Following an idea of Valette~\cite[p.~1332]{Valette}, we take Fej\'er means at~$w=1$ of the holomorphic family
+\begin{equation*}
+   w\longmapsto e^{-a(1-w)^{2/3}\psi}
+      \qquad(w\in\C,\ |w|<1,\ a>0)\,.
+\end{equation*}
+At~$w=0$ the symbol is~$e^{-a\psi}$, and at~$w=1$ its continuous extension is identically one. Since~$1-w$ lies in the right half-plane, its principal power~$(1-w)^{2/3}$ lies in the sector of half-angle~$\pi/3$. By~\eqref{eq:intro-sector} and~\eqref{eq:average}, the Fourier multipliers associated with the Fej\'er means are limits of averages of complete contractions on each Fourier polynomial. The same exponent~$2/3$ gives the rate in~\eqref{eq:rate}. For sufficiently large~$a$ we truncate the Fej\'er means to~$\{g\in\Gamma:\psi(g)\le n\}$. Adding~$e^{-n}\ind_{\Gamma\cap K}$ and dividing by~$1+e^{-n}$ as in~\eqref{eq:final} preserves complete contractivity and the value one on~$\Gamma\cap K$.
+
+\subsection*{Organization}
+Section~\ref{sec:criterion} reduces~\eqref{eq:intro-sector} to the positivity of the kernels~$k_x$ in~\eqref{eq:triple}. Section~\ref{sec:geometry} constructs~$k_x$ using~\eqref{eq:det}. In Section~\ref{sec:approx} we use~\eqref{eq:intro-sector} to prove Theorem~\ref{thm:main} and Corollaries~\ref{cor:classification} and~\ref{cor:embedding}. Section~\ref{sec:schur} proves Corollary~\ref{cor:schur} and constructs Schur multipliers bounded exactly for~$4/3\le p\le4$. Appendix~\ref{app:scale} relates~\eqref{app:asymptotic} to the planar tube estimate in Corollary~\ref{app:planar}.
+
+\subsection*{Conventions and notation}
+Inner products are linear in the first variable. We write~$M_n=M_n(\C)$, with unnormalized trace~$\Tr_n$, and use~$\bar\otimes$ for the spatial tensor product of von Neumann algebras. All logarithms are natural. We write~$A\asymp B$ when each of two nonnegative quantities is bounded by a constant times the other. Subscripts indicate the parameters on which the constants may depend.
+
+\section{Fourth moments and complete contractivity}\label{sec:criterion}
+
+In this section~$\Gamma$ is an arbitrary discrete group. We look for conditions on~$\psi\colon\Gamma\to[0,\infty)$ under which the Fourier multipliers with symbols~$e^{-\zeta\psi}$ are completely contractive on~$L^4(\VN(\Gamma))$. In the expansion of~$\|X\|_4^4$ for a matrix Fourier polynomial~$X$, each trace involves the four blocks at the corners of a rectangle. To prove~\eqref{eq:two-sums} we group the traces first by their row indices and then by their column indices.
+
+\subsection{Fourier multipliers and the kernel criterion}\label{subsec:amplification}
+
+Let~$e$ be the identity of~$\Gamma$. The unitaries of the left regular representation act on~$\ell^2(\Gamma)$ by~$\lambda_g\delta_x=\delta_{gx}$ for~$g,x\in\Gamma$. They generate the group von Neumann algebra~$\M=\VN(\Gamma)$, whose canonical tracial state is~$\tau(X)=\ip{X\delta_e}{\delta_e}$.
+
+For a von Neumann algebra~$\mathcal N$ with a faithful normal finite trace~$\rho$ and~$1\le p<\infty$, we use the completion~$L^p(\mathcal N,\rho)$ of~$\mathcal N$ for the norm
+\begin{equation*}
+     \|X\|_p=\rho(|X|^p)^{1/p}\,,\qquad |X|=(X^*X)^{1/2}\,.
+\end{equation*}
+We write~$L^\infty(\mathcal N,\rho)=\mathcal N$ with its operator norm and omit the trace when it is understood.
+
+\paragraph{Matrix norms and complete boundedness.}
+An operator space~$E\subseteq B(\mathcal H)$ is a closed linear subspace with the matrix norms inherited from~$M_n(E)\subseteq B(\C^n\otimes\mathcal H)$, where~$\mathcal H$ is a Hilbert space and~$n\in\N$. For a linear map~$T\colon E_1\to E_2$ between operator spaces, the amplification~$\id_{M_n}\otimes T$ sends~$[X_{ij}]$ to~$[T(X_{ij})]$. We call~$T$ completely bounded if~$\|T\|_{\cb}<\infty$ and a complete contraction if~$\|T\|_{\cb}\le1$, where
+\begin{equation*}
+   \|T\|_{\cb}=\sup_{n\ge1}
+    \|\id_{M_n}\otimes T\colon M_n(E_1)\to M_n(E_2)\|\,.
+\end{equation*}
+
+For~$1\le p<\infty$ we use two norms on~$X=[X_{ij}]\in M_n(L^p(\mathcal N,\rho))$. Identifying~$X$ with~$\sum_{i,j=1}^n e_{ij}\otimes X_{ij}$, where~$e_{ij}$ are the matrix units of~$M_n$, gives the tracial norm of~$L^p(M_n\bar\otimes\mathcal N,\Tr_n\otimes\rho)$. The natural operator space matrix norm is given by~\cite[proof of Lemma~3.2]{LdS}
+\begin{equation*}
+ \|X\|_{M_n(L^p(\mathcal N))}
+ =\sup_{\substack{a,b\in M_n\\ \|a\|_{2p},\,\|b\|_{2p}\le1}}
+    \|(a\otimes1)X(b\otimes1)\|_{L^p(M_n\bar\otimes\mathcal N,\Tr_n\otimes\rho)}\,,
+\end{equation*}
+where~$\|a\|_{2p}=\Tr_n(|a|^{2p})^{1/(2p)}$. For example, when~$\mathcal N=\C$ with its normalized trace, we have~$\|I_n\|_{L^p(M_n,\Tr_n)}=n^{1/p}$ but~$\|I_n\|_{M_n(L^p(\C))}=1$. For a linear map~$T\colon L^p(\mathcal N)\to L^p(\mathcal N)$, the tracial norms alone suffice to compute the completely bounded norm. Indeed, by~\cite[\S1.1, (3)]{LdS},
+\begin{equation}\label{eq:amplification}
+     \|T\|_{\cb}
+        =\sup_{n\ge1}\|\id_{M_n}\otimes T\|_{L^p(M_n\bar\otimes\mathcal N,\Tr_n\otimes\rho)
+                                             \to L^p(M_n\bar\otimes\mathcal N,\Tr_n\otimes\rho)}\,.
+\end{equation}
+Thus~$T$ is a complete contraction if and only if each amplification~$\id_{M_n}\otimes T$ is contractive for the tracial~$L^p$-norm.
+
+\paragraph{Fourier polynomials.}
+For a symbol~$m\colon\Gamma\to\C$ the Fourier multiplier~$T_m$ is initially defined by~$T_m(\lambda_g)=m(g)\lambda_g$ and linearity on the group algebra. For~$1\le p<\infty$, we set~$\|T_m\|_{\cb}=\infty$ on~$L^p(\M)$ if no completely bounded extension exists. We test~\eqref{eq:amplification} on polynomials
+\begin{equation}\label{eq:poly}
+      X=\sum_{g\in\mathcal S} X_g\otimes\lambda_g\,,\qquad
+      \mathcal S\subset\Gamma\ \text{finite}\,,\quad X_g\in M_n\,.
+\end{equation}
+The polynomials in~\eqref{eq:poly} are dense in~$L^p(M_n\bar\otimes\M,\ampt)$ for each~$n\in\N$ and~$1\le p<\infty$. Indeed, for~$X\in M_n\bar\otimes\M$, Kaplansky's density theorem~\cite[Theorem~2.3.1]{APnotes} gives a net~$(X_i)$ of matrix Fourier polynomials with~$\sup_i\|X_i\|_\infty<\infty$ converging strongly to~$X$. For~$Y\in M_n\bar\otimes\M$ and the standard basis~$(e_j)_{j=1}^n$ of~$\C^n$,
+\begin{equation*}
+      \|Y\|_2^2=(\ampt)(Y^*Y)
+            =\sum_{j=1}^n\|Y(e_j\otimes\delta_e)\|^2\,.
+\end{equation*}
+Taking~$Y=X_i-X$ gives~$\|X_i-X\|_2\to0$. Since~$\sup_i\|X_i-X\|_\infty<\infty$ and~$(\ampt)(1)=n$, the inequalities
+\begin{align*}
+ \|X_i-X\|_p^p&\le\|X_i-X\|_\infty^{p-2}\|X_i-X\|_2^2 &&(2<p<\infty),\\
+ \|X_i-X\|_p&\le n^{1/p-1/2}\|X_i-X\|_2 &&(1\le p<2)
+\end{align*}
+give~$\|X_i-X\|_p\to0$ for every~$1\le p<\infty$.
+
+\paragraph{The kernel criterion.}
+
+Let~$\psi\colon\Gamma\to[0,\infty)$ satisfy~$\psi(e)=0$ and~$\psi(g^{-1})=\psi(g)$, and write~$\ell(x,y)=\psi(x^{-1}y)$. We shall use the closed sector
+\begin{equation*}
+      \Sigma=\{a+ib:a,b\in\R,\ a\ge0,\ |b|\le\sqrt3\,a\}\,.
+\end{equation*}
+A kernel~$k\colon I\times I\to\C$ on a set~$I$ is positive semidefinite if for every finite list~$x_1,\ldots,x_l\in I$ the matrix~$[k(x_i,x_j)]_{i,j=1}^l$ is positive semidefinite. A function~$h\colon\Gamma\to\C$ is positive definite if~$(x,y)\mapsto h(x^{-1}y)$ is a positive semidefinite kernel. Replacing all the points by their inverses gives the equivalent test with~$h(xy^{-1})$.
+
+\begin{proposition}\label{prop:criterion}
+Suppose there is a family~$(k_x)_{x\in\Gamma}$ of positive semidefinite kernels~$k_x\colon\Gamma\times\Gamma\to\R$ satisfying, for all~$g,x,y,z\in\Gamma$,
+\begin{align}
+  k_{gx}(gy,gz)&=k_x(y,z)\,, \label{eq:invariance}\\
+  k_x(y,y)&=\ell(x,y)\,, \label{eq:diagonal}\\
+  k_x(y,z)-k_y(x,z)&=\ell(x,z)-\ell(y,z)\,. \label{eq:balance}
+\end{align}
+Then~$\|T_{\exp(-\zeta\psi)}\|_{\cb}=1$ on~$L^4(\VN(\Gamma))$ for every~$\zeta\in\Sigma$.
+\end{proposition}
+
+We can express~\eqref{eq:balance} as a symmetry condition on a function of three variables. Define~$D\colon\Gamma^3\to\R$ by
+\begin{equation}\label{eq:triple}
+     k_x(y,z)=\ell(x,y)+\ell(x,z)-D(x,y,z)\,.
+\end{equation}
+Since~$k_x$ is real and symmetric,~$D$ is symmetric in its last two arguments. Moreover,
+\begin{equation*}
+    D(x,y,z)-D(y,x,z)=\ell(x,z)-\ell(y,z)-k_x(y,z)+k_y(x,z)\,.
+\end{equation*}
+Thus~\eqref{eq:balance} is equivalent to full symmetry of~$D$. Condition~\eqref{eq:diagonal} says that~$D(x,y,y)=\ell(x,y)$, and~\eqref{eq:invariance} says that~$D$ is invariant under simultaneous left translation. Section~\ref{sec:geometry} constructs such a function~$D$ using a determinant. The main issue there is to prove that the kernels defined by~\eqref{eq:triple} are positive semidefinite.
+
+\paragraph{Comparison with conditional negative definiteness.}
+To see why the choice of~$D$ in~\eqref{eq:triple} matters, consider the classical formula
+\begin{equation*}
+   D(x,y,z)=\tfrac12\big(\ell(x,y)+\ell(y,z)+\ell(z,x)\big)
+       \qquad(x,y,z\in\Gamma)\,.
+\end{equation*}
+This function~$D$ is symmetric, invariant under simultaneous left translation and satisfies~$D(x,y,y)=\ell(x,y)$. Substitution in~\eqref{eq:triple} gives the kernels
+\begin{equation*}
+   k_x^{\mathrm{cl}}(y,z)=\tfrac12\big(\ell(x,y)+\ell(x,z)-\ell(y,z)\big)\,.
+\end{equation*}
+We show that~$k_x^{\mathrm{cl}}$ is positive semidefinite for every~$x\in\Gamma$ if and only if~$\psi$ is conditionally negative definite. Under our assumptions on~$\psi$, conditional negative definiteness means that for every finitely supported real family~$(\beta_y)_{y\in\Gamma}$,
+\begin{equation*}
+    \sum_{y\in\Gamma}\beta_y=0
+      \quad\Longrightarrow\quad
+    \sum_{y,z\in\Gamma}\beta_y\beta_z\,\ell(y,z)\le0\,.
+\end{equation*}
+
+Fix~$x\in\Gamma$. Given a finitely supported real family~$\alpha=(\alpha_y)_{y\in\Gamma}$, put~$\beta=\alpha-(\sum_y\alpha_y)\delta_x$. Then~$\sum_y\beta_y=0$. Since~$\ell(x,x)=0$ and~$\ell$ is symmetric,
+\begin{align*}
+   \sum_{y,z}\beta_y\beta_z\,\ell(y,z)
+    &=\sum_{y,z}\alpha_y\alpha_z\big(\ell(y,z)-\ell(x,y)-\ell(x,z)\big)\\
+    &=-2\sum_{y,z}\alpha_y\alpha_z\,k_x^{\mathrm{cl}}(y,z)\,.
+\end{align*}
+Thus conditional negative definiteness gives positivity of~$k_x^{\mathrm{cl}}$. Conversely, if~$\sum_y\alpha_y=0$ then~$\beta=\alpha$, so positivity of~$k_x^{\mathrm{cl}}$ gives~$\sum_{y,z}\alpha_y\alpha_z\ell(y,z)\le0$.
+
+For~$\Gamma=\SL_3(\Z)$, any conditionally negative definite~$\psi\colon\Gamma\to[0,\infty)$ with~$\psi(e)=0$ and~$\psi(g^{-1})=\psi(g)$ is bounded. Indeed, by Schoenberg's theorem~\cite[\S16.1]{APnotes}, the functions~$e^{-t\psi}$ are then positive definite for all~$t>0$. As~$t\downarrow0$ they converge pointwise to one. By Kazhdan's property~(T)~\cite[Proposition~14.1.2(d) and Example~14.2.9]{APnotes}, we have~$\sup_{g\in\Gamma}(1-e^{-t\psi(g)})\to0$. If~$\psi$ were unbounded, we would have~$\sup_{g\in\Gamma}(1-e^{-t\psi(g)})=1$ for every~$t>0$.
+
+The function~$\psi$ of Theorem~\ref{thm:geometry} is unbounded on~$\SL_3(\Z)$. For the matrix unit~$E_{12}$ and~$m\in\N$, both~$I+mE_{12}$ and its inverse~$I-mE_{12}$ have operator norm at least~$m$. Hence~\eqref{eq:comparison} gives~$\psi(I+mE_{12})\ge 2\log m-C_{\R}$. The determinant construction in Section~\ref{sec:geometry} gives positive semidefinite kernels for this same~$\psi$ by changing~$D$ on triples of distinct points.
+
+\subsection{A decomposition on rectangles}
+
+Fix~$\zeta=a+ib\in\Sigma$ with~$a>0$. For row indices~$x,y\in\Gamma$ and column indices~$z,w\in\Gamma$ define
+\begin{align*}
+   S(x,y;z,w)&=\ell(x,z)+\ell(y,z)+\ell(y,w)+\ell(x,w)\,,\\
+   J(x,y;z,w)&=\ell(x,z)-\ell(y,z)+\ell(y,w)-\ell(x,w)\,.
+\end{align*}
+In the fourth moment, the factors at~$(y,z)$ and~$(x,w)$ occur with adjoints. This accounts for the minus signs in~$J$, since
+\begin{equation*}
+  \zeta\big(\ell(x,z)+\ell(y,w)\big)+\bar\zeta\big(\ell(y,z)+\ell(x,w)\big)
+       =aS(x,y;z,w)+ibJ(x,y;z,w)\,.
+\end{equation*}
+Since~$\ell$ is symmetric, both~$S$ and~$J$ are unchanged when we exchange the ordered pairs~$(x,y)$ and~$(z,w)$. We will decompose~$aS+ibJ$ into a positive semidefinite kernel in~$z,w$ for fixed~$x,y$ and one in~$x,y$ for fixed~$z,w$.
+
+\begin{lemma}\label{lem:rectangle}
+Under the hypotheses of Proposition~\ref{prop:criterion}, for each~$\zeta=a+ib\in\Sigma$ with~$a>0$ there are positive semidefinite kernels~$C_{xy}\colon\Gamma\times\Gamma\to\C$, indexed by~$x,y\in\Gamma$, such that for all~$g,x,y,z,w\in\Gamma$,
+\begin{align}
+ aS(x,y;z,w)+ibJ(x,y;z,w)&=C_{xy}(z,w)+C_{zw}(x,y)\,,\label{eq:split}\\
+ C_{gx,gy}(gz,gw)&=C_{xy}(z,w)\,.\label{eq:cinv}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+To prove~\eqref{eq:split}, we first represent~$S$ as a sum of two Gram kernels. We then translate their defining vectors in the complexified Hilbert spaces to account for~$ibJ$. For each~$x\in\Gamma$ choose a real Hilbert space~$\mathcal H_x$ and a map~$v_x\colon\Gamma\to\mathcal H_x$ satisfying~$k_x(y,z)=\ip{v_x(y)}{v_x(z)}$. For instance, on the real span of formal vectors~$v_x(y)$, $y\in\Gamma$, use the positive semidefinite form defined by~$k_x$. Dividing by the null space and completing gives~$\mathcal H_x$. For~$x,y,z\in\Gamma$ define vectors in~$\mathcal H_x\oplus\mathcal H_y$ by
+\begin{equation*}
+    H_{xy}=(v_x(y),-v_y(x))\,,\qquad
+    V_{xy}(z)=\left(v_x(z)-\tfrac12v_x(y),\,v_y(z)-\tfrac12v_y(x)\right).
+\end{equation*}
+By~\eqref{eq:diagonal},~$\|v_x(y)\|^2=\ell(x,y)=\|v_y(x)\|^2$. Hence the terms~$-\frac12\|v_x(y)\|^2$ and~$\frac12\|v_y(x)\|^2$ cancel in~$\ip{V_{xy}(z)}{H_{xy}}$. Using~\eqref{eq:balance}, we obtain
+\begin{align}
+   \ip{V_{xy}(z)}{H_{xy}}&=k_x(y,z)-k_y(x,z)=\ell(x,z)-\ell(y,z)\,,\notag\\
+   J(x,y;z,w)&=\ip{V_{xy}(z)-V_{xy}(w)}{H_{xy}}\,. \label{eq:J}
+\end{align}
+
+The factor~$1/2$ in~$V_{xy}(z)$ will cancel the terms involving~$D$ when we add~$A_{xy}(z,w)$ and~$A_{zw}(x,y)$, where
+\begin{equation*}
+      A_{xy}(z,w)=\ip{V_{xy}(z)}{V_{xy}(w)}+\tfrac32\ell(x,y)\,.
+\end{equation*}
+We claim that
+\begin{equation}\label{eq:S}
+                S(x,y;z,w)=A_{xy}(z,w)+A_{zw}(x,y)\,.
+\end{equation}
+To see the cancellation, write out
+\begin{align*}
+    A_{xy}(z,w)
+       ={}&k_x(z,w)+k_y(z,w)+2\ell(x,y)\\
+         &-\tfrac12\big(k_x(y,z)+k_x(y,w)+k_y(x,z)+k_y(x,w)\big).
+\end{align*}
+By~\eqref{eq:triple},
+\begin{equation*}
+ k_x(z,w)+k_y(z,w)=S(x,y;z,w)-D(x,z,w)-D(y,z,w)\,.
+\end{equation*}
+Applying~\eqref{eq:triple} to the other four kernel values and using symmetry of~$D$ gives
+\begin{equation*}
+ \begin{aligned}
+ &k_x(y,z)+k_x(y,w)+k_y(x,z)+k_y(x,w)\\
+ &\qquad=4\ell(x,y)+S(x,y;z,w)-2D(x,y,z)-2D(x,y,w)\,.
+ \end{aligned}
+\end{equation*}
+It follows that
+\begin{equation*}
+ A_{xy}(z,w)-\tfrac12 S(x,y;z,w)
+      =D(x,y,z)+D(x,y,w)-D(x,z,w)-D(y,z,w)\,.
+\end{equation*}
+Exchanging~$(x,y)$ and~$(z,w)$ leaves~$S(x,y;z,w)$ unchanged and negates the right-hand side by symmetry of~$D$. Adding the two identities gives~\eqref{eq:S}, even when some indices coincide.
+
+Since~$J(x,y;z,w)=J(z,w;x,y)$, we can assign half the imaginary part to each kernel. We set
+\begin{equation*}
+        C_{xy}(z,w)=a A_{xy}(z,w)+\tfrac{ib}{2}J(x,y;z,w)\,.
+\end{equation*}
+Adding~$C_{xy}(z,w)$ and~$C_{zw}(x,y)$ and using~\eqref{eq:S} proves~\eqref{eq:split}. The expansion of~$A_{xy}$ in terms of~$k_x,k_y$ and~$\ell$ shows that~\eqref{eq:cinv} follows from~\eqref{eq:invariance} and left invariance of~$\ell$. To prove positivity of~$C_{xy}$, we work in the complexification of~$\mathcal H_x\oplus\mathcal H_y$. Since~$\|H_{xy}\|^2=2\ell(x,y)$, we can use~\eqref{eq:J} to complete the square in~$C_{xy}(z,w)$ and obtain
+\begin{equation}\label{eq:square}
+   C_{xy}(z,w)=a\Big\langle V_{xy}(z)-\frac{ib}{2a}H_{xy},
+                         V_{xy}(w)-\frac{ib}{2a}H_{xy}\Big\rangle
+       +\frac{3a^2-b^2}{2a}\ell(x,y)\,.
+\end{equation}
+Since the inner product is linear in its first argument, the cross terms in~\eqref{eq:square} sum to
+\begin{equation*}
+ \tfrac{ib}{2}\ip{V_{xy}(z)-V_{xy}(w)}{H_{xy}}=\tfrac{ib}{2}J(x,y;z,w)\,.
+\end{equation*}
+The quadratic term is~$b^2\|H_{xy}\|^2/(4a)=b^2\ell(x,y)/(2a)$. As~$b^2\le3a^2$, the constant kernel~$(3a^2-b^2)\ell(x,y)/(2a)$ is nonnegative. Together with the Gram kernel in~\eqref{eq:square} this proves positivity of~$C_{xy}$.
+\end{proof}
+
+\subsection{The fourth moment in the group trace}
+
+The group trace fixes the row~$x=e$ in~\eqref{eq:trace}. For the summands containing~$C_{ey}(z,w)$ we can therefore sum over both columns~$z,w$. For those containing~$C_{zw}(e,y)$ we translate by~$z^{-1}$ to fix the first column at~$e$ and sum over both rows.
+
+\begin{proof}[Proof of Proposition~\ref{prop:criterion}]
+For~$\zeta=0$ the multiplier~$T_{\exp(-\zeta\psi)}$ is the identity. Fix~$\zeta=a+ib\in\Sigma\setminus\{0\}$, $n\in\N$ and~$X$ as in~\eqref{eq:poly}. By~\eqref{eq:amplification} and density it suffices for complete contractivity to prove~$\|X(1)\|_4\le\|X(0)\|_4$, where
+\begin{equation*}
+      X(t)=\sum_{g\in\mathcal S}e^{-t\zeta\psi(g)}X_g\otimes\lambda_g
+                               \qquad (t\ge0)\,.
+\end{equation*}
+We will show that~$\|X(t)\|_4^4$ is nonincreasing by writing its negative derivative as a sum of squared norms.
+
+Write~$X_g=0$ for~$g\notin\mathcal S$. In the basis~$(\delta_{x^{-1}})_{x\in\Gamma}$ the blocks of~$X(t)$ are
+\begin{equation*}
+        Y_{xz}=e^{-t\zeta\ell(x,z)}X_{x^{-1}z}\,,
+\end{equation*}
+since~$g z^{-1}=x^{-1}$ precisely when~$g=x^{-1}z$. Suppressing the dependence on~$t$ in the block notation, we write
+\begin{equation*}
+     W(x,y;z,w)=\Tr_n(Y_{xz}Y_{yz}^*Y_{yw}Y_{xw}^*)\,.
+\end{equation*}
+The~$(x,y)$ block of~$X(t)X(t)^*$ is~$\sum_z Y_{xz}Y_{yz}^*$. By traciality we can compute the fourth moment using~$(X(t)X(t)^*)^2$. Taking the matrix trace of its~$(e,e)$ block gives
+\begin{equation}\label{eq:trace}
+      \|X(t)\|_4^4=\sum_{y,z,w\in\Gamma}W(e,y;z,w)\,.
+\end{equation}
+If~$W(e,y;z,w)\ne0$, then~$z,w\in\mathcal S$ and~$y\in z\mathcal S^{-1}\cap w\mathcal S^{-1}$, so the sum in~\eqref{eq:trace} is finite.
+
+The factor~$Y_{xz}$ has derivative~$-\zeta\ell(x,z)Y_{xz}$, while~$Y_{yz}^*$ has derivative~$-\bar\zeta\ell(y,z)Y_{yz}^*$. Differentiating all four factors gives
+\begin{equation*}
+       -\frac{d}{dt}W(x,y;z,w)
+                 =(aS(x,y;z,w)+ibJ(x,y;z,w))W(x,y;z,w)\,.
+\end{equation*}
+By construction~$Y_{gx,gz}=Y_{xz}$ for every~$g\in\Gamma$. Thus~$W$ is invariant under simultaneous left translation of its four indices. By~\eqref{eq:cinv}, the same is true of the two products~$C_{xy}(z,w)W(x,y;z,w)$ and~$C_{zw}(x,y)W(x,y;z,w)$ obtained by multiplying~\eqref{eq:split} by~$W(x,y;z,w)$. In the sum with~$C_{xy}(z,w)$ we keep~$x=e$ as in~\eqref{eq:trace}. In the sum with~$C_{zw}(x,y)$ we use the bijection
+\begin{align*}
+  (e,y,z,w)&\longmapsto (z^{-1},z^{-1}y,e,z^{-1}w)\,,\\
+  (x',y',e,w')&\longmapsto (e,(x')^{-1}y',(x')^{-1},(x')^{-1}w')
+                         \quad\text{for the inverse}\,.
+\end{align*}
+With~$z=e$, only~$x,y\in\mathcal S^{-1}$ and~$w\in x\mathcal S\cap y\mathcal S$ can contribute. By~\eqref{eq:trace} we get
+\begin{align}
+     -\frac{d}{dt}\|X(t)\|_4^4
+       ={}&\sum_y\sum_{z,w} C_{ey}(z,w)W(e,y;z,w) \notag\\
+         &+\sum_w\sum_{x,y} C_{ew}(x,y)W(x,y;e,w)\,.             \label{eq:two-sums}
+\end{align}
+
+We equip~$M_n$ with the Hilbert--Schmidt inner product~$\ip{A}{B}_2=\Tr_n(AB^*)$. By definition of~$W$ and cyclicity of the matrix trace,
+\begin{align*}
+   W(x,y;z,w)
+        &=\ip{Y_{xz}Y_{yz}^*}{Y_{xw}Y_{yw}^*}_2\\
+        &=\ip{Y_{xw}^*Y_{xz}}{Y_{yw}^*Y_{yz}}_2\,.
+\end{align*}
+By Lemma~\ref{lem:rectangle}, for~$x,y\in\Gamma$ there are a complex Hilbert space~$\mathcal H_{xy}$ and a map~$c_{xy}\colon\Gamma\to\mathcal H_{xy}$ with~$C_{xy}(z,w)=\ip{c_{xy}(z)}{c_{xy}(w)}$. With the Hilbert--Schmidt norm on the matrix factor, the inner sums in~\eqref{eq:two-sums} satisfy
+\begin{align*}
+ \sum_{z,w} C_{ey}(z,w)W(e,y;z,w)
+    &=\left\|\sum_z c_{ey}(z)\otimes Y_{ez}Y_{yz}^*\right\|^2\,,\\
+ \sum_{x,y} C_{ew}(x,y)W(x,y;e,w)
+    &=\left\|\sum_x c_{ew}(x)\otimes Y_{xw}^*Y_{xe}\right\|^2\,.
+\end{align*}
+In particular,~$-\frac{d}{dt}\|X(t)\|_4^4\ge0$.
+
+Integrating over~$0\le t\le1$ yields
+\begin{equation*}
+ \|(\id_{M_n}\otimes T_{\exp(-\zeta\psi)})X\|_4
+   =\|X(1)\|_4\le\|X(0)\|_4=\|X\|_4\,.
+\end{equation*}
+The estimate holds for all~$n\in\N$. By density of the polynomials in~\eqref{eq:poly} and~\eqref{eq:amplification}, we have~$\|T_{\exp(-\zeta\psi)}\|_{\cb}\le1$ on~$L^4(\M)$. Equality follows from~$T_{\exp(-\zeta\psi)}1=1$.
+\end{proof}
+
+\begin{remark}[Optimality of the sector]\label{rem:sharp}
+Assume~$\psi(g)>0$ for some~$g\in\Gamma$. For a complex number~$\zeta=a+ib$, suppose that~$T_{\exp(-t\zeta\psi)}$ is completely contractive on~$L^4$ for every~$t>0$. In~$M_2\bar\otimes\M$ put
+\begin{equation*}
+         U=\begin{pmatrix}0&\lambda_g\\ \lambda_g^*&0\end{pmatrix}.
+\end{equation*}
+Since~$U=U^*$ and~$U^2=1$, we have~$|1+wU|^2=(1+|w|^2)1+2(\Rea w)U$ for~$w\in\C$. With the normalized trace~$\frac12\Tr_2\otimes\tau$, the term linear in~$U$ has trace zero and hence
+\begin{equation*}
+         \|1+wU\|_4^4=(1+|w|^2)^2+4(\Rea w)^2\,.
+\end{equation*}
+By symmetry of~$\psi$, $(\id_{M_2}\otimes T_{\exp(-t\zeta\psi)})(1+wU)=1+w(t)U$ with~$w(t)=e^{-t\zeta\psi(g)}w$. By complete contractivity the function~$f\colon[0,\infty)\to\R$ defined by~$f(t)=\|1+w(t)U\|_4^4$ satisfies~$f(t)\le f(0)$ for~$t\ge0$. Write~$w=\epsilon(u+iv)$ with~$u,v\in\R$ and~$\epsilon>0$. Then
+\begin{equation*}
+ (|w(t)|^2)'_{t=0}=-2a\psi(g)|w|^2\,,\qquad
+ \Rea w'(0)=-\epsilon\psi(g)(au-bv)\,,
+\end{equation*}
+so
+\begin{equation*}
+   0\le-\frac{f'(0)}{4\epsilon^2\psi(g)}
+       =a(3u^2+v^2)-2buv+a\epsilon^2(u^2+v^2)^2\,.
+\end{equation*}
+Letting~$\epsilon\downarrow0$ shows that the quadratic form with matrix~$\left(\begin{smallmatrix}3a&-b\\-b&a\end{smallmatrix}\right)$ is nonnegative. Hence~$a\ge0$ and~$b^2\le3a^2$, which proves optimality of the sector.
+\end{remark}
+
+\section{A determinant kernel on \texorpdfstring{$\SL_3(F)$}{SL(3,F)}}\label{sec:geometry}
+
+For~$G=\SL_3(F)$ we will construct the function~$D$ in~\eqref{eq:triple} by averaging the logarithm of the absolute value of a determinant. Permuting its three columns explains the symmetry of~$D$. To prove positivity of~$k_x$, we integrate first in one column and separate the lengths of the other two columns from the angle between them.
+
+\Needspace{8\baselineskip}
+\subsection{The height and spherical integrals}\label{subsec:local-fields}
+
+\paragraph{Local fields and norms.}
+We take~$F$ to be a non-discrete locally compact field. On~$\R$ and~$\C$ we use the usual absolute value, in particular the ordinary complex modulus.
+
+In the non-Archimedean case the topology is given by an absolute value~$|\cdot|\colon F\to[0,\infty)$ that vanishes only at zero and satisfies
+\begin{equation*}
+   |xy|=|x||y|\,,\qquad |x+y|\le\max\{|x|,|y|\}\qquad(x,y\in F)\,.
+\end{equation*}
+The ring of integers~$\OO$ and its maximal ideal~$\mathfrak m$ are
+\begin{equation*}
+  \OO=\{x\in F:|x|\le1\}\,,\qquad
+  \mathfrak m=\{x\in F:|x|<1\}\,.
+\end{equation*}
+Indeed, the group of units is~$\OO^\times=\{x\in F:|x|=1\}$. By the strong triangle inequality $\OO$ and~$\mathfrak m$ are open additive subgroups, hence also closed. A sufficiently small nonzero scalar multiple of~$\OO$ lies in a compact neighborhood of zero, so~$\OO$ is compact. The residue field~$\OO/\mathfrak m$ is therefore finite. Write~$q$ for its cardinality.
+
+A \emph{uniformizer} is an element~$\pi$ of maximal absolute value in~$\mathfrak m$. It exists by compactness of~$\mathfrak m$, and~$0<|\pi|<1$ since~$F$ is non-discrete. Thus~$\mathfrak m=\pi\OO$. For each~$x\in F^\times$ there is a unique~$j\in\Z$ with~$|\pi|^{j+1}<|x|\le|\pi|^j$. By maximality of~$|\pi|$, the element~$u=\pi^{-j}x$ is a unit. We call~$j$ the valuation of~$x$ and normalize~$|\pi|=q^{-1}$.
+
+Normalize additive Haar measure~$\nu$ by~$\nu(\OO)=1$. Since~$\pi^j\OO$ splits into~$q$ cosets of~$\pi^{j+1}\OO$, we have
+\begin{equation*}
+   |\pi^j u|=q^{-j}\,,\qquad
+   \pi^j\OO=\{x\in F:|x|\le q^{-j}\}\,,\qquad
+   \nu(\pi^j\OO)=q^{-j}\qquad(j\in\Z,\ u\in\OO^\times)\,.
+\end{equation*}
+For~$n\in\N$ the ball~$\pi^{-n}\OO$ is a union of~$q^{2n}$ cosets of~$\pi^n\OO$. As~$n$ varies these cosets form a countable basis for the topology of~$F$.
+
+Let~$e_1,e_2,e_3$ be the standard basis of~$F^3$. We use the Euclidean norm over~$\R,\C$ and the maximum of the coordinate absolute values otherwise. On~$\bigwedge^2 F^3$ use the same convention in the basis~$(e_i\wedge e_j)_{1\le i<j\le3}$. Write~$\|\cdot\|_{\op}$ for the induced operator norm and put
+\begin{equation}\label{eq:cartan}
+        \htg(g)=\log\big(\|g\|_{\op}\|g^{-1}\|_{\op}\big)\,,
+        \qquad K=\{g\in G:\|gv\|=\|v\|\ \text{for all }v\in F^3\}\,.
+\end{equation}
+Let~$\mathbb S=\{v\in F^3:\|v\|=1\}$. We denote by~$\sigma$ the image of Haar probability measure on the full linear isometry group under~$k\mapsto ke_1$. The isometry group is~$\mathrm O(3)$ over~$\R$, $\mathrm U(3)$ over~$\C$ and~$\mathrm{GL}_3(\OO)$ over a non-Archimedean field. In the non-Archimedean case a unit vector has a unit coordinate and extends to an integral basis, which proves transitivity. The measure~$\sigma$ in this case is also normalized additive Haar measure on~$\OO^3$ conditioned on~$\OO^3\setminus\pi\OO^3$, by invariance and transitivity.
+
+Let~$U,V,W$ be independent random vectors with law~$\sigma$. For~$g,x,y\in G$ we define~$b,\psi\colon G\to\R$ and~$\ell\colon G\times G\to\R$ by
+\begin{align}
+     b(g)&=\E\log\|gV\|\,,&
+     \psi(g)&=b(g)+b(g^{-1})\,,&
+     \ell(x,y)&=\psi(x^{-1}y)\,.                          \label{eq:height}
+\end{align}
+The logarithm in~$b(g)$ is bounded between~$-\log\|g^{-1}\|_{\op}$ and~$\log\|g\|_{\op}$. These bounds are uniform on compact sets. Since~$g\mapsto\log\|gV\|$ is continuous for each unit vector~$V$, dominated convergence gives continuity of~$b$ and~$\psi$. If~$k_1,k_2\in K$, then~$\|k_1gk_2V\|=\|gk_2V\|$ and~$k_2V$ has the same law as~$V$. Thus~$b$ and~$\psi$ are~$K$-bi-invariant.
+
+We use the comparison between~$\psi$ and~$\htg$ in~\eqref{eq:comparison} to control the support of~$u_n$ in Section~\ref{sec:approx}. To prove the norm identity~\eqref{eq:sector}, we construct positive semidefinite kernels satisfying~\eqref{eq:invariance}--\eqref{eq:balance}.
+
+\begin{theorem}\label{thm:geometry}
+The function~$\psi$ is nonnegative, vanishes precisely on~$K$, and satisfies
+\begin{equation}\label{eq:comparison}
+              \htg(g)-C_F\le\psi(g)\le\htg(g)\qquad(g\in G)
+\end{equation}
+for a finite constant~$C_F$ depending only on~$F$. There are positive semidefinite kernels~$k_x\colon G\times G\to\R$, $x\in G$, satisfying the hypotheses of Proposition~\ref{prop:criterion} with~$\ell$ as in~\eqref{eq:height}. For every subgroup~$\Gamma\subseteq G$ with the discrete topology, we have on~$L^4(\VN(\Gamma))$
+\begin{equation}\label{eq:sector}
+        \|T_{\exp(-\zeta\psi|_\Gamma)}\|_{\cb}=1
+                                   \qquad(\zeta\in\Sigma)\,.
+\end{equation}
+\end{theorem}
+
+We start with the integral of the logarithm of a linear functional over~$\mathbb S$. Write~$c_1=\E\log|U_1|$, where~$U_1$ is the first coordinate. Then~$-\infty<c_1\le0$. Over~$\R$ and~$\C$ one can take~$U=Z/\|Z\|$ with~$Z$ a standard real or complex Gaussian vector, by rotation invariance. Both~$\log|Z_1|$ and~$\log\|Z\|$ are absolutely integrable. Indeed, in real dimension~$l\ge1$ the radial integral near zero is bounded by a constant times~$\int_0^1 r^{l-1}|\log r|\,dr<\infty$, and the Gaussian density decays exponentially at infinity. In the non-Archimedean case,
+\begin{equation*}
+         \mathbb P\{|U_1|\le q^{-j}\}
+                         \le\frac{q^{-j}}{1-q^{-3}}\qquad(j\ge1)\,.
+\end{equation*}
+Since~$-\log|U_1|$ takes values in the nonnegative integer multiples of~$\log q$ almost surely, we obtain
+\begin{equation*}
+    -c_1=(\log q)\sum_{j\ge1}\mathbb P\{|U_1|\le q^{-j}\}<\infty\,.
+\end{equation*}
+
+For a linear functional~$f\colon F^3\to F$ given by~$f(v)=\sum_{i=1}^3 a_i v_i$, the dual norm~$\|f\|_*=\sup_{\|v\|=1}|f(v)|$ is the norm of~$(a_1,a_2,a_3)$. For the maximum norm we have~$|f(v)|\le\max_i|a_i|\,\|v\|$, with equality at~$e_j$ if~$|a_j|=\max_i|a_i|$. The group of isometries acts transitively on the dual unit sphere as well. Hence for any nonzero~$f$ there is an isometry~$k$ such that~$|f(v)|=\|f\|_* |(kv)_1|$. By invariance of~$\sigma$,
+\begin{equation}\label{eq:functional}
+                   \E\log|f(U)|=c_1+\log\|f\|_*\,.
+\end{equation}
+In particular, the probability that~$U$ belongs to any fixed proper subspace is zero.
+
+\begin{lemma}\label{lem:height}
+For every~$g\in G$ one has~$b(g)=b(g^\trp)$, where~$g^\trp$ is the ordinary transpose, and
+\begin{equation*}
+       \log\|g\|_{\op}+c_1\le b(g)\le\log\|g\|_{\op}\,.
+\end{equation*}
+Moreover~$b(g)\ge0$, with equality precisely on~$K$.
+\end{lemma}
+
+\begin{proof}
+Write~$g=k_1\diag(d_1,d_2,d_3)k_2$ with~$k_1,k_2$ linear isometries and~$|d_1|\ge |d_2|\ge |d_3|>0$. Over~$\R,\C$ this is the singular value decomposition. Otherwise, multiply~$g$ by a power of~$\pi$ to clear denominators, apply Smith normal form over the discrete valuation ring~$\OO$, and divide the diagonal entries by the same power of~$\pi$. The two changes of basis lie in~$\mathrm{GL}_3(\OO)$. Transposes of isometries are again isometries in each case. By invariance of the distribution of~$V$, both~$b(g)$ and~$b(g^\trp)$ equal~$\E\log\|\diag(d_1,d_2,d_3)V\|$. To bound~$b(g)$ in terms of~$\|g\|_{\op}$ we take logarithms and expectations in
+\begin{equation*}
+      |d_1||V_1|\le\|\diag(d_1,d_2,d_3)V\|\le |d_1|=\|g\|_{\op}\,.
+\end{equation*}
+
+Put~$s_i=\log|d_i|$, so~$\sum_i s_i=0$. In the Archimedean case, concavity of the logarithm gives
+\begin{equation*}
+     \log\|\diag(d_1,d_2,d_3)V\|
+        =\tfrac12\log\left(\sum_i|V_i|^2 e^{2s_i}\right)
+        \ge\sum_i |V_i|^2s_i\,.
+\end{equation*}
+Since~$\E|V_i|^2=1/3$ for every~$i$, we have~$b(g)\ge\sum_i s_i\E|V_i|^2=0$. Since each~$V_i$ is nonzero almost surely, strict concavity of~$\log$ implies that~$b(g)=0$ only if~$s_1=s_2=s_3$. In the non-Archimedean case put~$I(V)=\{i:|V_i|=1\}$. This set is nonempty and
+\begin{equation*}
+     \log\|\diag(d_1,d_2,d_3)V\|
+         \ge \max_{i\in I(V)}s_i
+         \ge \frac{1}{|I(V)|}\sum_{i\in I(V)}s_i\,.
+\end{equation*}
+By permutation symmetry, the weights~$\ind_{\{i\in I(V)\}}/|I(V)|$, $1\le i\le3$, have equal expectations. Their sum is one, so
+\begin{equation*}
+ b(g)\ge\E\max_{i\in I(V)}s_i
+ \ge\E\left(\frac{1}{|I(V)|}\sum_{i\in I(V)}s_i\right)
+ =\tfrac13\sum_{i=1}^3s_i=0\,.
+\end{equation*}
+If the~$s_i$ are not all equal, the maximum strictly exceeds the average on the event~$I(V)=\{1,2,3\}$, which has positive probability. Thus in either case~$b(g)=0$ implies~$s_1=s_2=s_3=0$. Then~$|d_i|=1$ for every~$i$ and~$g\in K$. Conversely, if~$g\in K$ then~$\log\|gV\|=0$ almost surely.
+\end{proof}
+
+Applying Lemma~\ref{lem:height} to~$g$ and~$g^{-1}$ gives~\eqref{eq:comparison} with~$C_F=-2c_1$ and identifies the zero set of~$\psi$ with~$K$.
+
+\subsection{A positive kernel on the projective plane}
+
+The projective plane~$\mathbb P^2(F)$ consists of the lines~$Fv$ with~$v\in F^3\setminus\{0\}$. We measure how close two such lines are by using the exterior product. For nonzero~$v,w\in F^3$ set
+\begin{equation}\label{eq:angle}
+          c(v,w)=\log\frac{\|v\|\|w\|}{\|v\wedge w\|}\,,
+\end{equation}
+with value~$+\infty$ for dependent vectors. The value of~$c(v,w)$ is nonnegative and depends only on the lines~$Fv,Fw$. For every linear isometry~$k$ we have~$c(kv,kw)=c(v,w)$. In the non-Archimedean case, $\bigwedge^2 k$ preserves the maximum norm because both~$\bigwedge^2 k$ and its inverse have entries in~$\OO$.
+
+\begin{lemma}\label{lem:angle}
+The function~$c$ is the increasing pointwise limit of nonnegative bounded positive semidefinite kernels. For all~$A,B\in G$,
+\begin{equation}\label{eq:int-angle}
+         0\le\E c(AV,BW)\le\htg(A)-c_1<\infty\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Over~$\R$ or~$\C$ put~$v_0=v/\|v\|$ and~$w_0=w/\|w\|$. The Gram determinant formula gives
+\begin{equation*}
+    c(v,w)=-\tfrac12\log\big(1-|\ip{v_0}{w_0}|^2\big)
+           =\tfrac12\sum_{j=1}^{\infty}\frac{|\ip{v_0}{w_0}|^{2j}}{j}\,.
+\end{equation*}
+For each~$j\ge1$, the kernel~$(v,w)\mapsto|\ip{v_0}{w_0}|^{2j}$ is the Gram kernel of the vectors~$(v_0\otimes\bar v_0)^{\otimes j}$.
+
+Over a non-Archimedean field choose unit representatives~$v_0\in Fv$ and~$w_0\in Fw$. For each~$j\ge1$, let~$[v]_j$ be the submodule generated by~$v_0$ in~$(\OO/\pi^j\OO)^3$. It is free of rank one and independent of the choice, since two such unit vectors differ by a unit scalar. We claim that
+\begin{equation}\label{eq:digits}
+       c(v,w)=(\log q)\sum_{j=1}^{\infty}\ind_{\{[v]_j=[w]_j\}}\,.
+\end{equation}
+An integral isometry takes~$v_0$ to~$e_1$. In these coordinates~$\|v_0\wedge w_0\|\le q^{-j}$ if and only if the last two coordinates of~$w_0$ vanish modulo~$\pi^j$. Since~$\|w_0\|=1$, the first coordinate must then be a unit. Thus
+\begin{equation*}
+ [v]_j=[w]_j\quad\Longleftrightarrow\quad\|v_0\wedge w_0\|\le q^{-j}\qquad(j\ge1)\,.
+\end{equation*}
+Counting such~$j$ proves~\eqref{eq:digits}, with both sides infinite when~$Fv=Fw$. The kernel~$\ind_{\{[v]_j=[w]_j\}}$ is the Gram kernel of the coordinate vectors indexed by~$[v]_j$. In both cases the sums over~$1\le j\le N$ are bounded, nonnegative and positive semidefinite, and increase to~$c(v,w)$ as~$N\to\infty$.
+
+To prove~\eqref{eq:int-angle}, fix~$A,B\in G$ and~$w\in F^3\setminus\{0\}$. Choose a linear functional~$f\colon F^3\to F$ with~$\|f\|_*=1$ and~$f(w)=0$. For every~$v\in F^3$ we have
+\begin{equation*}
+                \|v\wedge w\|\ge |f(v)|\|w\|\,.
+\end{equation*}
+Indeed, after an isometry carrying~$w$ to a multiple of~$e_1$, the functional acts on the last two coordinates, whose norm is~$\|v\wedge w\|/\|w\|$. Since~$1=\|f\|_*=\|(f\circ A)\circ A^{-1}\|_*\le\|f\circ A\|_*\|A^{-1}\|_{\op}$, formula~\eqref{eq:functional} gives
+\begin{equation*}
+       \E_V c(AV,w)\le \log\|A\|_{\op}-\E_V\log|f(AV)|
+                                \le \htg(A)-c_1\,.
+\end{equation*}
+Since the estimate for~$\E_V c(AV,w)$ holds for every~$w\ne0$, independence of~$V,W$ and Tonelli's theorem give~\eqref{eq:int-angle} upon integrating in~$w$ against the law of~$BW$.
+\end{proof}
+
+\paragraph{Centering the angular kernel.}
+Although~$c(v,v)=+\infty$ for every~$v\ne0$, the expectation~$\E c(AV,AW)$ is finite by~\eqref{eq:int-angle} because~$V$ and~$W$ are independent. To construct the kernels in Proposition~\ref{prop:criterion}, we subtract~$\E c(V,W)$ so that the kernel~$K_x$ below vanishes when~$y=x$ or~$z=x$. This vanishing will determine~$K_x(z,z)$ in~\eqref{eq:asym}.
+
+Put~$c_2=\E c(V,W)$. For each~$x\in G$ define~$K_x\colon G\times G\to\R$ by
+\begin{equation}\label{eq:center}
+     K_x(y,z)=\E c(x^{-1}yV,x^{-1}zW)-c_2\qquad(y,z\in G)\,.
+\end{equation}
+We claim that~$K_x$ in~\eqref{eq:center} is positive semidefinite and~$K_x(x,z)=0$. With~$x$ fixed, let~$\mu_y$ denote the law of the direction~$F(x^{-1}yV)$ on the projective plane. Regard~$c$ as a function of two directions. Since~$\mu_x$ is invariant under linear isometries and they act transitively, the integral~$\int c(v,w)\,d\mu_x(v)$ is independent of~$w$. Integrating once more against~$\mu_x(w)$ shows that the common value is~$c_2$. Thus~$K_x(x,z)=0$, and using~$\int c(v,w)\,d\mu_x(v)=c_2$ and symmetry of~$c$ gives
+\begin{equation}\label{eq:signed}
+      K_x(y,z)=\iint c(v,w)\,d(\mu_y-\mu_x)(v)\,d(\mu_z-\mu_x)(w)\,.
+\end{equation}
+For~$N\in\N$ let~$c_N$ be the sum over~$1\le j\le N$ in the expansion of~$c$ in Lemma~\ref{lem:angle}. Write~$c_N(v,w)=\ip{\Phi_N(v)}{\Phi_N(w)}$ for a bounded measurable map~$\Phi_N\colon\mathbb P^2(F)\to\mathcal H_N$ into a finite-dimensional Hilbert space. Over~$\R$ or~$\C$ its components are~$(v_0\otimes\bar v_0)^{\otimes j}/\sqrt{2j}$, independent of the unit representative~$v_0$. Over a non-Archimedean field they are~$\sqrt{\log q}\,e_{[v]_j}$, with~$e_{[v]_j}$ the unit coordinate vector indexed by the submodule~$[v]_j$ in~\eqref{eq:digits}. In either case
+\begin{align*}
+ &\iint c_N(v,w)\,d(\mu_y-\mu_x)(v)\,d(\mu_z-\mu_x)(w)\\
+ &\hspace{2em}=\left\langle
+       \int\Phi_N\,d(\mu_y-\mu_x),\int\Phi_N\,d(\mu_z-\mu_x)
+                     \right\rangle\,.
+\end{align*}
+The right-hand side is a Gram kernel in~$y,z$. To pass to the limit on the left, we apply monotone convergence for each~$s\in\{y,x\}$ and~$t\in\{z,x\}$,
+\begin{equation*}
+ \iint c_N\,d\mu_s\,d\mu_t
+ \ \uparrow\ \E c(x^{-1}sV,x^{-1}tW)<\infty
+\end{equation*}
+by~\eqref{eq:int-angle}. Expanding the product of the signed measures in~\eqref{eq:signed} now gives pointwise convergence of the Gram kernels to~$K_x$. Every finite matrix~$[K_x(y_i,y_j)]_{i,j}$ is therefore positive semidefinite.
+
+\subsection{The determinant identity and the dual action}
+
+We next show that~$b(x^{-1}y)+b(x^{-1}z)-K_x(y,z)$ is symmetric in~$x,y,z$. The symmetry will give~\eqref{eq:balance} after we add the kernel for the dual action. For~$x,y,z\in G$ consider
+\begin{equation}\label{eq:det}
+   D_0(x,y,z)=\E\log|\det(xU,yV,zW)|-\E\log|\det(U,V,W)|\,.
+\end{equation}
+In dimension three the linear functional~$u\mapsto\det(u,v,w)$ has coefficient vector
+\begin{equation*}
+     (v_2w_3-v_3w_2,\ v_3w_1-v_1w_3,\ v_1w_2-v_2w_1)\,.
+\end{equation*}
+These are the coordinates of~$v\wedge w$ up to signs and order. For linearly independent~$v,w\in F^3$ the functional is nonzero and its dual norm is~$\|v\wedge w\|$. Thus~\eqref{eq:functional} gives
+\begin{equation}\label{eq:area}
+         \E_U\log|\det(U,v,w)|=c_1+\log\|v\wedge w\|\,.
+\end{equation}
+For~$v=x^{-1}yV$ and~$w=x^{-1}zW$, the bound~\eqref{eq:int-angle} in Lemma~\ref{lem:angle} implies that~$v,w$ are linearly independent almost surely. By~\eqref{eq:angle},
+\begin{equation*}
+ \log\|v\wedge w\|=\log\|v\|+\log\|w\|-c(v,w)
+\end{equation*}
+is integrable, since~$\log\|v\|$ and~$\log\|w\|$ are bounded for fixed~$x,y,z$. Choose a finite upper bound~$M$ for~$\log|\det(U,v,w)|$ over all unit vectors~$U,V,W$. Applying Tonelli's theorem to~$M-\log|\det(U,v,w)|$ and integrating first in~$U$ gives~$M-c_1-\E\log\|v\wedge w\|<\infty$ by~\eqref{eq:area}. Since~$\det x=1$, we have~$\det(U,v,w)=\det(xU,yV,zW)$. Taking also~$x=y=z=e$ proves absolute convergence of both expectations in~\eqref{eq:det}.
+
+The function~$D_0$ is symmetric by independence and identical distribution of the three vectors. It is invariant under simultaneous left translation since all group elements have determinant one. Multiplying the three columns by~$x^{-1}$ and using~\eqref{eq:area}, we obtain
+\begin{align*}
+    \E\log|\det(xU,yV,zW)|
+          &=c_1+b(x^{-1}y)+b(x^{-1}z)-\E c(x^{-1}yV,x^{-1}zW)\,,\\
+    \E\log|\det(U,V,W)|&=c_1-c_2\,.
+\end{align*}
+Substituting in~\eqref{eq:det} and using~\eqref{eq:center} gives
+\begin{equation}\label{eq:oriented}
+            K_x(y,z)=b(x^{-1}y)+b(x^{-1}z)-D_0(x,y,z)\,.
+\end{equation}
+We now compute~$K_x(z,z)$. In~\eqref{eq:oriented}, the identity~$K_x(x,z)=0$ gives~$D_0(x,x,z)=b(x^{-1}z)$. Exchanging the roles of~$x$ and~$z$ and using symmetry gives~$D_0(x,z,z)=b(z^{-1}x)$. Hence
+\begin{equation}\label{eq:asym}
+                 K_x(z,z)=2b(x^{-1}z)-b(z^{-1}x)\,.
+\end{equation}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:geometry}]
+Our goal is~$k_x(z,z)=\ell(x,z)=b(x^{-1}z)+b(z^{-1}x)$. To interchange~$b(x^{-1}z)$ and~$b(z^{-1}x)$ in~\eqref{eq:asym}, we use the automorphism~$g\mapsto g^\vee=(g^{-1})^\trp$ of~$G$. By Lemma~\ref{lem:height},
+\begin{equation*}
+        b\big((x^\vee)^{-1}y^\vee\big)=b\big((y^{-1}x)^\trp\big)=b(y^{-1}x)\,.
+\end{equation*}
+It follows from~\eqref{eq:oriented} that the sum of the two positive semidefinite kernels
+\begin{equation*}
+       k_x(y,z)=K_x(y,z)+K_{x^\vee}(y^\vee,z^\vee)
+\end{equation*}
+has the form~\eqref{eq:triple} with~$D(x,y,z)=D_0(x,y,z)+D_0(x^\vee,y^\vee,z^\vee)$. The function~$D$ is symmetric and invariant under simultaneous left translation. In particular,~\eqref{eq:triple} gives~\eqref{eq:balance}. For the diagonal, applying~\eqref{eq:asym} at~$(x,z)$ and~$(x^\vee,z^\vee)$ gives
+\begin{align*}
+ k_x(z,z)&=2b(x^{-1}z)-b(z^{-1}x)+2b(z^{-1}x)-b(x^{-1}z)\\
+         &=b(x^{-1}z)+b(z^{-1}x)=\ell(x,z)\,.
+\end{align*}
+We have verified~\eqref{eq:invariance}--\eqref{eq:balance}. For any subgroup~$\Gamma\subseteq G$, the restrictions~$k_x|_{\Gamma\times\Gamma}$, $x\in\Gamma$, satisfy Proposition~\ref{prop:criterion} for~$\Gamma$ with the discrete topology. This proves~\eqref{eq:sector}, including the case~$\Gamma=G$ with the discrete topology used in Section~\ref{sec:schur}.
+\end{proof}
+
+\section{Approximation on noncommutative \texorpdfstring{$L^p$}{Lp}-spaces}\label{sec:approx}
+
+Let~$\Gamma$ be a discrete subgroup of~$G=\SL_3(F)$ and let~$H=\Gamma\cap K$. Theorem~\ref{thm:geometry} provides complete contractions on~$L^4(\VN(\Gamma))$, but the symbols~$e^{-t\psi}$ have full support for every finite~$t>0$. To prove Theorem~\ref{thm:main}, we form the Fej\'er means~$F_n(\psi(g))$ in~\eqref{eq:fejer}, truncate them to~$\{\psi\le n\}$ and normalize as in~\eqref{eq:final}. For lattices we will show that the interval of exponents in Theorem~\ref{thm:main} is sharp even for the OAP.
+
+\subsection{Growth estimates and Fej\'er averages}
+
+We continue to write~$\psi$ for its restriction to~$\Gamma$. We need a bound on the number of elements of~$\Gamma$ satisfying~$\psi(g)\le R$. We also prove~\eqref{eq:volume} for the Haar measure of~$\{g\in G:\psi(g)\le R\}$, as needed in Section~\ref{sec:schur}.
+
+\begin{lemma}\label{lem:count}
+There are constants~$C\ge1$ and~$c>0$ depending on~$F$ and~$\Gamma$ such that
+\begin{equation}\label{eq:count}
+         \#\{g\in\Gamma:\psi(g)\le R\}\le C e^{cR}\qquad(R\ge0)\,.
+\end{equation}
+For a fixed left Haar measure~$\mu$ on~$G$, there are also constants~$C_0,c_0>0$ such that
+\begin{equation}\label{eq:volume}
+     \mu\{g\in G:\psi(g)\le R\}\le C_0 e^{c_0R}\qquad(R\ge0)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both~$\|g\|_{\op}$ and~$\|g^{-1}\|_{\op}$ are at least one by the diagonal decomposition in Lemma~\ref{lem:height} and~$|\det g|=1$. For~$R\ge0$ put~$B=\exp(R+C_F)$. If~$\psi(g)\le R$, then~\eqref{eq:comparison} gives~$\max(\|g\|_{\op},\|g^{-1}\|_{\op})\le\|g\|_{\op}\|g^{-1}\|_{\op}\le B$. Consequently~$D_R=\{g\in G:\psi(g)\le R\}$ is compact, being closed and bounded in~$M_3(F)$. Let~$U$ be a relatively compact symmetric open neighborhood of the identity in~$G$ with~$U^2\cap\Gamma=\{e\}$. Choose~$0<\delta\le1$ such that~$\|u-I\|_{\op}<\delta$ implies~$u\in U$ for~$u\in G$.
+
+Consider any finite family of disjoint left translates~$gU$ with centers~$g$ in~$D_R$. For any two distinct centers~$g,g'$ we have~$g^{-1}g'\notin U^2$, and hence
+\begin{equation*}
+         \delta\le \|g^{-1}g'-I\|_{\op}\le B\|g'-g\|_{\op}\,.
+\end{equation*}
+The balls of radius~$\delta/(3B)$ about the centers~$g$ in~$M_3(F)$ are disjoint and lie in the ball of radius~$2B$ about zero. In the real and complex cases additive Haar volumes scale as the radius to the power~$9$ and~$18$, respectively. In the non-Archimedean case the operator norm is the maximum absolute value of the entries, so a ball of radius~$q^j$, $j\in\Z$, has volume~$q^{9j}$ times that of the closed unit ball, using closed balls throughout. Rounding radii down to powers of~$q$ costs at most a factor~$q^9$ in the volume comparison. Thus the number of centers is at most a constant times~$(B^2/\delta)^{18}$. Since the bound is uniform over disjoint families~$(gU)_{g\in E}$ with~$E\subset D_R$, we can obtain a maximal such family by adding finitely many translates.
+
+For~\eqref{eq:count}, the sets~$gU$, $g\in D_R\cap\Gamma$, are pairwise disjoint since~$U^2\cap\Gamma=\{e\}$. Hence~$\#(D_R\cap\Gamma)\le C'(B^2/\delta)^{18}$ for a constant~$C'$ depending only on~$F$. For~\eqref{eq:volume}, choose a maximal disjoint family~$(gU)_{g\in E}$ with~$E\subset D_R$. For every~$x\in D_R$ there is~$g\in E$ with~$xU\cap gU\ne\varnothing$, so
+\begin{equation*}
+ D_R\subseteq\bigcup_{g\in E}gU^2,\qquad
+ \mu(D_R)\le\#E\,\mu(U^2)\le C'(B^2/\delta)^{18}\mu(U^2)\,.
+\end{equation*}
+Substituting~$B=\exp(R+C_F)$ proves~\eqref{eq:count} and~\eqref{eq:volume}.
+\end{proof}
+
+The estimate~\eqref{eq:count} guarantees that~$e^{-t\psi}$ is summable for~$t>c$, whereas~$e^{-t\psi}$ tends pointwise to one as~$t\downarrow0$. To construct a sequence in~$\ell^1(\Gamma)$ converging pointwise to one, fix~$\alpha=2/3$ and consider times~$a(1-w)^\alpha$ with~$a>0$ and~$|w|<1$. We take the branch positive on~$(-1,1)$. Since~$\Rea(1-w)>0$,
+\begin{equation*}
+   \big|\arg\big(a(1-w)^\alpha\big)\big|=\tfrac23|\arg(1-w)|<\pi/3\,.
+\end{equation*}
+Thus~$a(1-w)^\alpha\in\Sigma$ for~$|w|<1$, so~\eqref{eq:sector} applies. The time parameter equals~$a$ at~$w=0$ and tends to zero as~$w\to1$.
+
+Fix~$a>0$. In the proof of Theorem~\ref{thm:main} we will choose~$a$ in terms of~$C,c$ from~\eqref{eq:count}. For~$x\ge0$ define~$p_j(x)$, $j\ge0$, by the Taylor expansion at~$w=0$ and~$F_n(x)$, $n\ge1$, by the Fej\'er mean at~$w=1$,
+\begin{align}
+      e^{-ax(1-w)^\alpha}&=\sum_{j=0}^\infty p_j(x)w^j
+                                         \qquad (|w|<1)\,,\label{eq:taylor}\\
+      F_n(x)&=\sum_{j=0}^n \left(1-\frac{j}{n+1}\right)p_j(x)
+                                         \qquad(n\ge1)\,. \label{eq:fejer}
+\end{align}
+
+\begin{lemma}\label{lem:fejer}
+Let~$a>0$, $n\in\N$ and let~$\Gamma$ be any subgroup of~$G$ equipped with the discrete topology. Then~$f_n\colon\Gamma\to[0,1]$ given by~$f_n(g)=F_n(\psi(g))$ takes the value one on~$\Gamma\cap K$. On~$L^4(\VN(\Gamma))$ we have~$\|T_{f_n}\|_{\cb}=1$ and, for~$x\ge0$,
+\begin{equation}\label{eq:fejer-bounds}
+     1-F_n(x)\le \frac{ax}{1-e^{-1}}(n+1)^{-\alpha}\,,
+       \qquad F_n(x)\le 2^n e^{-2^{-\alpha}ax}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first prove~$\|T_{f_n}\|_{\cb}\le1$ on~$L^4(\VN(\Gamma))$. For fixed~$x\ge0$ and~$0<r<1$, the series in~\eqref{eq:taylor} converges uniformly on~$|w|=r$. We use the Fej\'er kernel
+\begin{equation*}
+       K_n(\theta)=\frac{1}{n+1}\left|\sum_{l=0}^n e^{il\theta}\right|^2
+             =\sum_{j=-n}^n\left(1-\frac{|j|}{n+1}\right)e^{ij\theta}
+\end{equation*}
+as a probability density relative to~$d\theta/(2\pi)$. Termwise integration of~\eqref{eq:taylor} on~$|w|=r$ gives
+\begin{equation}\label{eq:average}
+    \int_{-\pi}^{\pi} K_n(\theta)e^{-ax(1-re^{i\theta})^\alpha}
+                           \frac{d\theta}{2\pi}
+        =\sum_{j=0}^n\left(1-\frac{j}{n+1}\right)p_j(x)r^j\,.
+\end{equation}
+Define~$f_{n,r}\colon\Gamma\to\C$ by the integral in~\eqref{eq:average} with~$x=\psi(g)$, and put~$\zeta_r(\theta)=a(1-re^{i\theta})^\alpha$ for~$-\pi\le\theta\le\pi$. For any matrix size~$l\in\N$ and polynomial~$X$ as in~\eqref{eq:poly} with coefficients in~$M_l$, we can integrate coefficient by coefficient. The triangle inequality and~\eqref{eq:sector} give
+\begin{align*}
+  \|(\id_{M_l}\otimes T_{f_{n,r}})X\|_4
+  &\le\int_{-\pi}^{\pi}K_n(\theta)
+       \|(\id_{M_l}\otimes T_{\exp(-\zeta_r(\theta)\psi)})X\|_4
+                       \frac{d\theta}{2\pi}\\
+  &\le \|X\|_4\,.
+\end{align*}
+For each~$g\in\Gamma$, the finite sum in~\eqref{eq:average} converges to~$f_n(g)$ by~\eqref{eq:fejer} as~$r\uparrow1$. Since~$X$ has finite Fourier support,
+\begin{equation*}
+ \|(\id_{M_l}\otimes T_{f_n})X\|_4
+ =\lim_{r\uparrow1}\|(\id_{M_l}\otimes T_{f_{n,r}})X\|_4\le\|X\|_4\,.
+\end{equation*}
+By density and~\eqref{eq:amplification}, the bound for all~$l\in\N$ gives~$\|T_{f_n}\|_{\cb}\le1$.
+
+To prove~\eqref{eq:fejer-bounds}, we use the binomial expansion
+\begin{equation*}
+      (1-w)^\alpha=1-\sum_{j\ge1} d_j w^j\,,\qquad
+      d_j=\frac{\alpha(1-\alpha)\cdots(j-1-\alpha)}{j!}>0
+\end{equation*}
+with~$d_1=\alpha$. Expanding~$e^{-ax}\exp(ax\sum_{j\ge1}d_j w^j)$ shows that~$p_j(x)\ge0$. Letting~$w\uparrow1$ through real values in~\eqref{eq:taylor} and using monotone convergence gives~$\sum_j p_j(x)=1$. In particular~$0\le F_n(x)\le1$ and~$F_n(0)=1$. Since~$\psi$ vanishes on~$\Gamma\cap K$, we have~$f_n|_{\Gamma\cap K}=1$. In particular~$T_{f_n}(1)=1$, so~$\|T_{f_n}\|_{\cb}=1$.
+
+With~$r_n=\exp(-1/(n+1))$, concavity of~$u\mapsto1-e^{-u}$ on~$[0,1]$ and monotonicity on~$[1,\infty)$ give
+\begin{equation*}
+        \min\left(1,\frac{j}{n+1}\right)
+                    \le\frac{1-r_n^j}{1-e^{-1}}\qquad(j\ge0)\,.
+\end{equation*}
+Consequently,
+\begin{align*}
+    1-F_n(x)
+      &=\sum_{j\ge0}\min\left(1,\frac{j}{n+1}\right)p_j(x)\\
+      &\le\frac{1-e^{-ax(1-r_n)^\alpha}}{1-e^{-1}}
+       \le\frac{ax}{1-e^{-1}}(n+1)^{-\alpha}\,.
+\end{align*}
+Here we used~$1-e^{-u}\le u$ for~$u\ge0$ twice, first for~$u=ax(1-r_n)^\alpha$ and then for~$u=1/(n+1)$. To bound~$F_n(x)$ for large~$x$, we use~$1\le2^{n-j}$ for~$0\le j\le n$ and evaluate~\eqref{eq:taylor} at~$w=1/2$. Since~$p_j(x)\ge0$, we obtain
+\begin{equation*}
+       F_n(x)\le 2^n\sum_{j\ge0}2^{-j}p_j(x)
+                =2^n e^{-2^{-\alpha}ax}\,.
+       \qedhere
+\end{equation*}
+\end{proof}
+
+\subsection{Finitely supported complete contractions}
+
+We return to subgroups~$\Gamma$ that are discrete in~$G$, so that~$H=\Gamma\cap K$ is finite by~\eqref{eq:count}. For a finite union~$B$ of double cosets of~$H$, the estimate~$\|T_{f_n}\|_{\cb}\le1$ on~$L^4(\VN(\Gamma))$ need not persist after replacing~$f_n$ by~$f_n\ind_B$. We will add~$\epsilon\ind_H$ to~$f_n\ind_B$ and divide by~$1+\epsilon$. The next lemma relates the choice of~$\epsilon$ to~$\|f_n\ind_{\Gamma\setminus B}\|_1$.
+
+\begin{lemma}\label{lem:tail}
+Let~$H$ be a finite subgroup of a discrete group~$\Gamma$ and let~$f\colon\Gamma\to[0,1]$ be real, symmetric under inversion, and invariant under left and right multiplication by~$H$. Suppose~$f|_H=1$ and~$\|T_f\|_{\cb}\le1$ on~$L^4(\VN(\Gamma))$. Let~$B\subset\Gamma$ be a finite union of double cosets of~$H$ with~$B^{-1}=B$ and~$H\subseteq B$. Suppose that~$r=f\ind_{\Gamma\setminus B}\in\ell^1(\Gamma)$ and choose~$\epsilon>0$ with~$\epsilon |H|\ge\|r\|_1$. Then the symbol
+\begin{equation}\label{eq:corrected}
+          u=\frac{f\ind_B+\epsilon\ind_H}{1+\epsilon}
+\end{equation}
+satisfies~$u|_H=1$ and~$\|T_u\|_{\cb}=1$ on~$L^4(\VN(\Gamma))$.
+\end{lemma}
+
+\begin{proof}
+To prove~$\|T_u\|_{\cb}\le1$, we use~$f\ind_B=f-r$ to write~\eqref{eq:corrected} as
+\begin{equation*}
+     u=\frac{f+\epsilon h}{1+\epsilon}\,,\qquad
+                      h=\ind_H-r/\epsilon\,.
+\end{equation*}
+Since~$\|T_f\|_{\cb}\le1$, it suffices to show that~$T_h$ is a unital complete contraction on~$L^4(\VN(\Gamma))$. For~$v\in\ell^1(\Gamma)$ write~$\lambda(v)=\sum_{g\in\Gamma}v(g)\lambda_g$. The operator~$p_H=|H|^{-1}\lambda(\ind_H)$ is an orthogonal projection. By bi-invariance of~$r$ under~$H$,
+\begin{equation*}
+ \lambda_s\lambda(r)=\lambda(r)=\lambda(r)\lambda_s\qquad(s\in H)\,.
+\end{equation*}
+Averaging over~$s\in H$ gives~$p_H\lambda(r)=\lambda(r)=\lambda(r)p_H$. Since~$r(g^{-1})=r(g)\in\R$ for~$g\in\Gamma$, we obtain
+\begin{equation*}
+     \lambda(r)=\lambda(r)^*=p_H\lambda(r)p_H\,,\qquad
+                    \|\lambda(r)\|_{\op}\le\|r\|_1\le\epsilon |H|\,.
+\end{equation*}
+On the range of~$p_H$, the self-adjoint operator~$\lambda(r)/\epsilon$ is bounded above by~$|H|I$, and it vanishes on the orthogonal complement. Thus~$\lambda(h)=|H|p_H-\lambda(r)/\epsilon\ge0$. Moreover,~$h(e)=1$ since~$e\in B$.
+
+To deduce positive definiteness of~$h$ from~$\lambda(h)\ge0$, put~$\eta_y=\lambda(h)^{1/2}\delta_y$ in~$\mathcal H=\ell^2(\Gamma)$. For~$x,y\in\Gamma$ we have
+\begin{equation*}
+     \ip{\eta_y}{\eta_x}=\ip{\lambda(h)\delta_y}{\delta_x}=h(xy^{-1})\,.
+\end{equation*}
+Thus~$[h(xy^{-1})]_{x,y\in E}$ is a Gram matrix for every finite~$E\subset\Gamma$, so~$h$ is positive definite. Since~$\|\eta_y\|^2=h(e)=1$, the rule~$V\delta_y=\delta_y\otimes\eta_y$ defines an isometry~$V\colon\ell^2(\Gamma)\to\ell^2(\Gamma)\otimes\mathcal H$, and
+\begin{equation*}
+        V^*(\lambda_g\otimes I)V\delta_y
+              =\ip{\eta_y}{\eta_{gy}}\delta_{gy}=h(g)\lambda_g\delta_y\,.
+\end{equation*}
+Consequently, for a matrix polynomial~$X$ with coefficients in~$M_n$, the map~$\Phi=\id_{M_n}\otimes T_h$ satisfies
+\begin{equation*}
+     \Phi(X)=V_n^*(X\otimes I)V_n\,,\qquad V_n=I_n\otimes V\,.
+\end{equation*}
+The map~$\Phi$ preserves~$\rho=\ampt$ because~$h(e)=1$. In the product~$\Phi(X)^*\Phi(X)$ we may bound the middle projection~$V_nV_n^*$ by~$I$, giving~$\Phi(X)^*\Phi(X)\le\Phi(X^*X)$. To pass to fourth powers, recall that for~$P,Q\in M_n\bar\otimes\VN(\Gamma)$ with~$0\le P\le Q$, cyclicity of the trace gives
+\begin{equation*}
+        \rho(Q^2-P^2)=\rho\big((Q+P)^{1/2}(Q-P)(Q+P)^{1/2}\big)\ge0\,.
+\end{equation*}
+Taking~$P=\Phi(X)^*\Phi(X)$ and~$Q=\Phi(X^*X)$ gives~$\rho(P^2)\le\rho(Q^2)$. Since~$V_nV_n^*\le I$ also gives~$\Phi(X^*X)^2\le\Phi((X^*X)^2)$, we obtain
+\begin{equation*}
+      \|\Phi(X)\|_4^4
+        \le\rho\big(\Phi(X^*X)^2\big)
+        \le\rho\big(\Phi((X^*X)^2)\big)=\|X\|_4^4\,.
+\end{equation*}
+Since~$n$ is arbitrary, density and~\eqref{eq:amplification} give~$\|T_h\|_{\cb}\le1$. Since~$T_u=(T_f+\epsilon T_h)/(1+\epsilon)$ and~$u|_H=1$, we have~$\|T_u\|_{\cb}=1$ as claimed.
+\end{proof}
+
+For the real, finitely supported symbol~$u$ in Lemma~\ref{lem:tail}, each amplification of~$T_u$ is self-adjoint for the trace pairing. We use this identity to obtain contractivity at~$p=4/3$ and then interpolate with~$p=4$.
+
+\begin{lemma}\label{lem:interval}
+Let~$\Gamma$ be a discrete group and let~$u\colon\Gamma\to\R$ have finite support. If~$\|T_u\|_{\cb}\le1$ on~$L^4(\VN(\Gamma))$, then for every~$4/3\le p\le4$ we have~$\|T_u\|_{\cb}\le1$ on~$L^p(\VN(\Gamma))$.
+\end{lemma}
+
+\begin{proof}
+Fix~$l\in\N$ and write~$\rho=\Tr_l\otimes\tau$ on~$\mathcal N=M_l\bar\otimes\M$. The amplification~$T=\id_{M_l}\otimes T_u$ acts on~$\mathcal N$ by the finite sum
+\begin{equation*}
+        TX=\sum_{g\in\supp u}u(g)\,(\id_{M_l}\otimes\tau)
+              \big(X(1\otimes\lambda_g^*)\big)\otimes\lambda_g\,.
+\end{equation*}
+Each Fourier coefficient~$(\id_{M_l}\otimes\tau)(X(1\otimes\lambda_g^*))$ has operator norm at most~$\|X\|_\infty$, so~$\|TX\|_\infty\le\|u\|_1\|X\|_\infty$. By orthogonality of the Fourier modes and real-valuedness of~$u$, we have
+\begin{equation*}
+ \|TX\|_2\le\|u\|_\infty\|X\|_2,\qquad
+ \rho(Y^*TX)=\rho((TY)^*X)\qquad(X,Y\in\mathcal N)\,.
+\end{equation*}
+Since~$\rho(1)=l<\infty$, convergence in~$L^4$ implies convergence in~$L^2$. Approximation by Fourier polynomials thus identifies the finite sum defining~$TX$ with the~$L^4$ extension of~$\id_{M_l}\otimes T_u$ on~$\mathcal N$.
+
+For~$A,B\in\mathcal N$, Cauchy--Schwarz gives~$\|AB\|_2^2=\rho(A^*A BB^*)\le\|A\|_4^2\|B\|_4^2$. For~$X,Y\in\mathcal N$ write~$X=V|X|$ in polar form. With~$A=Y^*$ and~$B=V|X|^{1/3}$ we obtain
+\begin{equation*}
+   |\rho(Y^*X)|\le\|Y^*V|X|^{1/3}\|_2\,\||X|^{2/3}\|_2
+             \le\|Y\|_4\|X\|_{4/3}\,.
+\end{equation*}
+For~$X\ne0$, equality holds for~$Y=V|X|^{1/3}/\|X\|_{4/3}^{1/3}$, which has~$\|Y\|_4=1$. Applying the supremum formula for~$\|\cdot\|_{4/3}$ to~$TX$ and using~$\rho(Y^*TX)=\rho((TY)^*X)$, we obtain
+\begin{equation*}
+   \|TX\|_{4/3}=\sup_{\substack{Y\in\mathcal N\\\|Y\|_4\le1}}
+       |\rho((TY)^*X)|\le\|X\|_{4/3}\,,
+\end{equation*}
+because~$\|TY\|_4\le\|Y\|_4$.
+
+Now fix~$4/3<p<4$ and put~$p'=p/(p-1)$. For~$r\colon\C\to\C$ given by~$r(z)=(1+2z)/4$ choose~$\theta\in(0,1)$ with~$r(\theta)=1/p$. Let~$X=V|X|$ and~$Y=W|Y|$ in~$\mathcal N$ have~$\|X\|_p=\|Y\|_{p'}=1$. We apply the three-lines theorem to the scalar function
+\begin{equation*}
+     z\longmapsto \rho\left(|Y|^{p'(1-r(z))} W^*
+                           T\big(V|X|^{p r(z)}\big)\right)
+               \qquad (0\le\Rea z\le1)\,.
+\end{equation*}
+We set~$0^s=0$ for~$\Rea s>0$. On~$0\le\Rea z\le1$, the real parts of~$p r(z)$ and~$p'(1-r(z))$ are at least~$p/4$ and~$p'/4$, respectively. By spectral calculus the operator powers are bounded and continuous in operator norm on the strip and holomorphic in its interior. On~$\Rea z=0$ we have
+\begin{equation*}
+     \big\|V|X|^{p r(z)}\big\|_4^4=\rho(|X|^p)=1\,,\qquad
+     \big\||Y|^{p'(1-r(z))}W^*\big\|_{4/3}^{4/3}=\rho(|Y|^{p'})=1\,.
+\end{equation*}
+Here~$V^*V$ and~$W^*W$ are the support projections of~$|X|$ and~$|Y|$. On~$\Rea z=1$ we have
+\begin{equation*}
+ \big\|V|X|^{p r(z)}\big\|_{4/3}
+ =\big\||Y|^{p'(1-r(z))}W^*\big\|_4=1\,.
+\end{equation*}
+For~$q=4$ on~$\Rea z=0$ and~$q=4/3$ on~$\Rea z=1$, set~$q'=q/(q-1)$. By trace duality and contractivity of~$T$ on~$L^q$,
+\begin{equation*}
+ \left|\rho\left(|Y|^{p'(1-r(z))}W^*T(V|X|^{p r(z)})\right)\right|
+ \le \big\||Y|^{p'(1-r(z))}W^*\big\|_{q'}\big\|V|X|^{p r(z)}\big\|_q=1\,.
+\end{equation*}
+The three-lines theorem at~$z=\theta$ gives~$|\rho(Y^*TX)|\le1$. If~$TX=U|TX|\ne0$, taking~$Y=U|TX|^{p-1}/\|TX\|_p^{p-1}$ gives~$\|TX\|_p\le1$. By homogeneity and density, $\|TX\|_p\le\|X\|_p$ for every~$X\in L^p(\mathcal N,\rho)$. Since the bound is independent of~$l$, we obtain~$\|T_u\|_{\cb}\le1$ on~$L^p(\M)$ by~\eqref{eq:amplification}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For~$n\in\N$, let~$B_n=\{g\in\Gamma:\psi(g)\le n\}$. By Lemma~\ref{lem:count} and~\eqref{eq:height}, each~$B_n$ is a finite symmetric union of double cosets of~$H=\Gamma\cap K$. To use Lemma~\ref{lem:tail} with~$\epsilon=e^{-n}$, it suffices to choose a single~$a>0$ for which~$\|f_n\ind_{\Gamma\setminus B_n}\|_1\le e^{-n}$ for all~$n\ge1$.
+
+With~$C,c$ from~\eqref{eq:count}, fix~$a$ so large that~$\beta=2^{-\alpha}a-c\ge 1+\log(4Ce^c)$. On the set~$j\le\psi(g)<j+1$ there are at most~$Ce^{c(j+1)}$ elements, and~$f_n(g)\le 2^ne^{-2^{-\alpha}aj}$ by~\eqref{eq:fejer-bounds}. Summing for~$j\ge n$ gives
+\begin{equation}\label{eq:small-tail}
+      \sum_{g\notin B_n}f_n(g)\le
+       2^n\sum_{j=n}^{\infty} C e^{c(j+1)}e^{-2^{-\alpha}aj}
+       =\frac{C e^c}{1-e^{-\beta}}\,(2e^{-\beta})^n\le e^{-n}\,.
+\end{equation}
+Indeed,~$1-e^{-\beta}\ge1/2$ and~$2e^{-\beta}\le e^{-1}/(2Ce^c)$. Thus~\eqref{eq:small-tail} permits~$\epsilon=e^{-n}$ in Lemma~\ref{lem:tail}. Formula~\eqref{eq:corrected} gives
+\begin{equation}\label{eq:final}
+     u_n(g)=\frac{\ind_{B_n}(g)F_n(\psi(g))+e^{-n}\ind_H(g)}
+                         {1+e^{-n}}\qquad(g\in\Gamma)\,.
+\end{equation}
+The symbols in~\eqref{eq:final} are symmetric and bi-invariant under~$H$, take values in~$[0,1]$ and equal one on~$H$. By~\eqref{eq:comparison}, their supports lie in~$\{\htg\le n+C_F\}$. On~$B_n$ we have
+\begin{equation*}
+          1-u_n(g)\le 1-F_n(\psi(g))+e^{-n}
+                  \le \frac{a\psi(g)}{1-e^{-1}}(n+1)^{-2/3}+e^{-n}\,.
+\end{equation*}
+Since~$\psi\le\htg$, this proves~\eqref{eq:rate} on~$B_n$. For~$g\notin B_n$ we have~$\htg(g)\ge\psi(g)>n$, so
+\begin{equation*}
+    1-u_n(g)=1\le\frac{\htg(g)}{n}
+        \le 2^{2/3}\htg(g)(n+1)^{-2/3}\qquad(n\ge1)\,.
+\end{equation*}
+
+This proves~\eqref{eq:rate} also for~$g\notin B_n$. By Lemmas~\ref{lem:fejer} and~\ref{lem:tail} we have~$\|T_{u_n}\|_{\cb}\le1$ on~$L^4(\VN(\Gamma))$. Applying Lemma~\ref{lem:interval} to the real, finitely supported function~$u_n$ gives~$\|T_{u_n}\|_{\cb}\le1$ on~$L^p(\VN(\Gamma))$ for~$4/3\le p\le4$. Since~$u_n(e)=1$, equality holds for each such~$p$.
+
+For each such~$p$ the range of~$T_{u_n}$ lies in the finite-dimensional span of~$\{\lambda_g:g\in B_n\}$. The pointwise convergence of~$u_n$ to one implies~$\|T_{u_n}X-X\|_p\to0$ for every group polynomial~$X$. For~$Y\in L^p(\M)$,
+\begin{equation*}
+         \|T_{u_n}Y-Y\|_p
+                  \le 2\|Y-X\|_p+\|T_{u_n}X-X\|_p\,.
+\end{equation*}
+Thus~$\limsup_{n\to\infty}\|T_{u_n}Y-Y\|_p\le2\|Y-X\|_p$ for every Fourier polynomial~$X$. By density the left-hand side is zero, proving the CCAP for~$L^p(\M)$.
+\end{proof}
+
+\subsection{The sharp range for lattices}\label{sec:applications}
+
+Theorem~\ref{thm:main} gives the CCAP for~$4/3\le p\le4$. For a lattice~$\Gamma$ in~$G=\SL_3(F)$ we must still prove the implication~\textup{(i)}$\Rightarrow$\textup{(iv)} of Corollary~\ref{cor:classification}. We recall the OAP and Schur approximation to explain why the OAP of~$L^p(\VN(\Gamma))$ implies~$\Lambda^{\Sch}_{p,\cb}(G)<\infty$.
+
+\paragraph{Operator space approximation.}
+Write~$\K$ for the compact operators on~$\ell^2(\N)$. For an operator space~$E\subseteq B(\mathcal H)$, the minimal tensor product~$\K\otimes_{\min}E$ is the norm closure of the algebraic tensor product in~$B(\ell^2(\N)\otimes\mathcal H)$. Equivalently, it is the completion of~$\bigcup_{n\ge1} M_n(E)$ in the matrix norms of Section~\ref{subsec:amplification}, with each matrix embedded in the upper left corner of the next size. Indeed, the finite matrices are norm dense in~$\K$. Thus for every completely bounded~$T\colon E\to E$,
+\begin{equation*}
+  \|\id_{\K}\otimes T\colon\K\otimes_{\min}E\to\K\otimes_{\min}E\|
+       =\sup_{n\ge1}\|\id_{M_n}\otimes T\colon M_n(E)\to M_n(E)\|=\|T\|_{\cb}\,.
+\end{equation*}
+The space~$E$ has the operator space approximation property (OAP) if a net of finite-rank completely bounded maps~$T_i\colon E\to E$ converges to the identity in the stable point-norm topology~\cite[Definition~3.1]{LdS}, meaning that
+\begin{equation*}
+       \|(\id_{\K}\otimes T_i)Z-Z\|_{\K\otimes_{\min} E}\longrightarrow0
+                         \qquad(Z\in\K\otimes_{\min} E)\,.
+\end{equation*}
+The OAP allows~$\sup_i\|T_i\|_{\cb}=\infty$. To see that the CBAP implies the OAP, choose finite-rank maps~$T_i\colon E\to E$ converging pointwise in norm to~$\id_E$ with~$\sup_i\|T_i\|_{\cb}<\infty$. For~$n\in\N$ and~$Z=[Z_{ab}]\in M_n(E)$ we have
+\begin{equation*}
+ \|(\id_{M_n}\otimes T_i)Z-Z\|_{M_n(E)}
+ \le\sum_{a,b=1}^n\|T_iZ_{ab}-Z_{ab}\|_E\longrightarrow0\,.
+\end{equation*}
+Since~$\sup_i\|\id_\K\otimes T_i\|=\sup_i\|T_i\|_{\cb}<\infty$, density of~$\bigcup_n M_n(E)$ gives convergence for every~$Z\in\K\otimes_{\min} E$.
+
+\paragraph{Schur approximation.}
+Let~$\mathcal H$ be a Hilbert space. For~$1\le p<\infty$, the Schatten class~$S^p(\mathcal H)$ consists of the compact operators whose singular values belong to~$\ell^p$, with the~$\ell^p$-norm of the singular values. We use~$S^\infty$ for the compact operators with the operator norm.
+
+Let~$\mathcal H=L^2(X,\mu)$, where~$(X,\mu)$ is a $\sigma$-finite measure space. For a bounded measurable kernel~$B\colon X\times X\to\C$, the Schur multiplier~$M_B$ acts on Hilbert--Schmidt operators by
+\begin{equation*}
+   M_B(T_k)=T_{Bk}\,,\qquad
+   T_k f(x)=\int_X k(x,y)f(y)\,d\mu(y)
+   \qquad\big(k\in L^2(X\times X),\ f\in\mathcal H\big)\,.
+\end{equation*}
+The map~$k\mapsto T_k$ is an isometry of~$L^2(X\times X)$ onto~$S^2(\mathcal H)$. Indeed, kernels~$k(x,y)=u(x)\overline{v(y)}$ with~$u,v\in\mathcal H$ correspond to the operators~$f\mapsto\ip{f}{v}u$. The map~$k\mapsto T_k$ preserves inner products of such kernels. Their span is dense in~$L^2(X\times X)$, and the finite-rank operators are dense in~$S^2(\mathcal H)$. For~$1\le p\le\infty$, if~$\|M_B T\|_{S^p}\le C\|T\|_{S^p}$ for all finite-rank~$T$ and a fixed~$C<\infty$, then~$M_B$ extends uniquely to a bounded operator on~$S^p(\mathcal H)$ by density. We write
+\begin{align*}
+    \|B\|_{MS^p(\mathcal H)}
+        &=\|M_B\|_{S^p(\mathcal H)\to S^p(\mathcal H)}\,,\\
+    \|B\|_{\cb MS^p(\mathcal H)}
+        &=\sup_{n\ge1}\|\id_{M_n}\otimes M_B\|_{S^p(\C^n\otimes\mathcal H)\to S^p(\C^n\otimes\mathcal H)}\,.
+\end{align*}
+We set~$\|B\|_{MS^p}=+\infty$ if~$M_B$ has no bounded extension to~$S^p$, and~$\|B\|_{\cb MS^p}=+\infty$ if the amplifications have no uniform bound. For rectangular matrices we use the same definitions with the Schatten norm given by the singular values.
+
+\paragraph{The Fourier algebra.}
+Let~$G$ be a locally compact second countable group with left Haar measure. The Fourier algebra~$A(G)$ consists of the coefficients~$v_{\xi,\eta}(g)=\ip{\lambda(g)\xi}{\eta}$ of the left regular representation, where~$\xi,\eta\in L^2(G)$ and~$\lambda(g)\xi(x)=\xi(g^{-1}x)$~\cite{Eymard}. We will use~$A(G)\subseteq C_0(G)$. For~$\xi,\eta\in C_c(G)$, continuity of~$v_{\xi,\eta}$ follows by dominated convergence, and
+\begin{equation*}
+  \supp v_{\xi,\eta}\subseteq(\supp\eta)(\supp\xi)^{-1}\,,\qquad
+  \|v_{\xi,\eta}\|_\infty\le\|\xi\|_2\|\eta\|_2\,.
+\end{equation*}
+The inequality~$\|v_{\xi,\eta}\|_\infty\le\|\xi\|_2\|\eta\|_2$ holds for all~$\xi,\eta\in L^2(G)$ by Cauchy--Schwarz. Approximating both vectors in~$L^2(G)$ by functions in~$C_c(G)$ therefore gives uniform approximation of~$v_{\xi,\eta}$ by continuous compactly supported coefficients. For a discrete group~$\Gamma$, every finitely supported function belongs to~$A(\Gamma)$ since~$\ind_{\{g\}}(h)=\ip{\lambda_h\delta_e}{\delta_g}$ for~$g,h\in\Gamma$.
+
+For~$v\colon G\to\C$ write~$\check v(x,y)=v(x^{-1}y)$ for~$x,y\in G$. For~$1\le p\le\infty$ put
+\begin{equation}\label{eq:SchurAP}
+  \Lambda^{\Sch}_{p,\cb}(G)=
+       \inf_{(v_i)}\ \sup_i\|\check v_i\|_{\cb MS^p(L^2(G))}\,,
+\end{equation}
+where~$(v_i)$ ranges over nets in~$A(G)$ tending uniformly to one on compact subsets of~$G$. By definition,~$G$ has~$\AP$ if~\eqref{eq:SchurAP} is finite~\cite[Definition~2.2]{LdS}.
+
+\paragraph{The obstruction outside the interval.}
+We will also use the cases~$p=1,\infty$ in the proof of Corollary~\ref{cor:schur}. For every non-discrete local field~$F$ we have
+\begin{equation}\label{eq:oldobstruction}
+    \Lambda^{\Sch}_{p,\cb}(\SL_3(F))=\infty
+     \qquad (1\le p<4/3\ \text{or}\ 4<p\le\infty)\,.
+\end{equation}
+For non-Archimedean~$F$, Theorem~D of~\cite{LdS} with~$n=1$ gives~\eqref{eq:oldobstruction} for~$1\le p<4/3$ and~$4<p<\infty$. The case~$p=\infty$ follows from~$p=1$ by duality~\cite[Proposition~2.3]{LdS}. For~$F=\R$ the assertion is Theorem~E of~\cite{LdS}. For~$F=\C$ it follows by restricting to the closed subgroup~$\SL_3(\R)$, since~\cite[Proposition~2.3]{LdS} gives
+\begin{equation*}
+   \Lambda^{\Sch}_{p,\cb}(\SL_3(\R))
+       \le \Lambda^{\Sch}_{p,\cb}(\SL_3(\C))\,.
+\end{equation*}
+
+\Needspace{12\baselineskip}
+\begin{proof}[Proof of Corollary~\ref{cor:classification}]
+Let~$\Gamma$ be a lattice in~$G=\SL_3(F)$ and let~$1<p<\infty$. By Theorem~\ref{thm:main}, the definition of the CBAP and the matrix approximation argument at the start of Section~\ref{sec:applications}, we have on~$L^p(\VN(\Gamma))$
+\begin{equation*}
+   4/3\le p\le4
+       \ \Longrightarrow\ \mathrm{CCAP}
+       \ \Longrightarrow\ \mathrm{CBAP}
+       \ \Longrightarrow\ \mathrm{OAP}\,.
+\end{equation*}
+Conversely, suppose that~$L^p(\VN(\Gamma))$ has the OAP. By~\cite[Corollary~3.13]{LdS},~$\Lambda^{\Sch}_{p,\cb}(\Gamma)$ is finite. Since~$G$ is second countable and~$\Gamma$ has finite covolume, we can apply~\cite[Theorem~2.5]{LdS} to pass from~$\Gamma$ to~$G$. We obtain
+\begin{equation*}
+  L^p(\VN(\Gamma))\text{ has the OAP}
+    \ \Longrightarrow\
+  \Lambda^{\Sch}_{p,\cb}(G)=\Lambda^{\Sch}_{p,\cb}(\Gamma)<\infty\,.
+\end{equation*}
+In view of~\eqref{eq:oldobstruction}, we must have~$4/3\le p\le4$.
+\end{proof}
+
+In particular, Corollary~\ref{cor:classification} applies to~$\SL_3(\Z)$ in~$\SL_3(\R)$ and to~$\SL_3(\Z[i])$ in~$\SL_3(\C)$, by the lattice results in~\cite[Example~5.1.12 and Theorem~7.0.1]{Morris}.
+
+\subsection{An obstruction to embeddings}\label{sec:embeddings}
+
+To prove Corollary~\ref{cor:embedding}, we find, for each integer~$r\ge5$, a subgroup~$\Lambda$ of~$\PSL_r(\Z)$ for which~$L^4(\VN(\Lambda))$ fails the OAP. If there were a normal embedding~$\pi\colon\VN(\PSL_r(\Z))\to\mathcal P=M_l\bar\otimes\VN(\Gamma)$ as in Corollary~\ref{cor:embedding}, Theorem~\ref{thm:main} and Lemma~\ref{lem:inherit} would imply that~$L^4(\VN(\Lambda))$ has the CCAP. The projection~$p_0=\pi(1)$ may be smaller than~$1$. In either case~$\pi(\VN(\Lambda))$ is a unital subalgebra of the \emph{corner}~$p_0\mathcal Pp_0=\{p_0Xp_0:X\in\mathcal P\}$, whose unit is~$p_0$.
+
+\begin{lemma}\label{lem:inherit}
+Let~$(\mathcal N,\rho)$ be a von Neumann algebra with a faithful normal tracial state. If~$L^4(\mathcal N,\rho)$ has the CCAP, then so does the tracial~$L^4$-space of any unital von Neumann subalgebra of a nonzero corner of~$M_l\bar\otimes\mathcal N$, for every integer~$l\ge1$. The subalgebra is given the normalized restriction of~$\Tr_l\otimes\rho$ to the corner.
+\end{lemma}
+
+\begin{proof}
+Fix~$l\in\N$, a nonzero projection~$p_0\in\mathcal P=M_l\bar\otimes\mathcal N$, and a von Neumann subalgebra~$\mathcal B\subseteq p_0\mathcal Pp_0$ with unit~$p_0$. We first use the trace~$\widetilde\rho=\Tr_l\otimes\rho$ and its restrictions to~$p_0\mathcal Pp_0$ and~$\mathcal B$. Let~$T_i\colon L^4(\mathcal N,\rho)\to L^4(\mathcal N,\rho)$ be finite-rank complete contractions converging pointwise in norm to the identity. We amplify them to~$L^4(\mathcal P,\widetilde\rho)$, compress to the corner and apply the trace-preserving conditional expectation onto~$\mathcal B$.
+
+The maps~$\id_{M_l}\otimes T_i$ have finite rank and are completely contractive by~\eqref{eq:amplification} at sizes~$nl$, $n\ge1$. For each matrix unit~$e_{ab}\in M_l$ and~$Y\in\mathcal N$ we have
+\begin{equation*}
+   \|e_{ab}\otimes Y\|_4^4
+      =\widetilde\rho(e_{bb}\otimes |Y|^4)=\rho(|Y|^4)\,.
+\end{equation*}
+By density the norm identity holds for~$Y\in L^4(\mathcal N,\rho)$. Thus for~$X=[X_{ab}]_{a,b=1}^l\in L^4(\mathcal P,\widetilde\rho)$ the triangle inequality gives
+\begin{equation*}
+     \|(\id_{M_l}\otimes T_i)X-X\|_4
+                \le\sum_{a,b=1}^l \|T_i X_{ab}-X_{ab}\|_4\longrightarrow0\,.
+\end{equation*}
+We next show that~$X\mapsto p_0 Xp_0$ is completely contractive on~$L^4(\mathcal P,\widetilde\rho)$. For~$n\in\N$ and~$A,X\in M_n\bar\otimes\mathcal P$ with~$\|A\|_{\op}\le1$, we have~$X^*A^*AX\le X^*X$. Taking the trace of the squares as in Lemma~\ref{lem:tail} gives~$\|AX\|_4\le\|X\|_4$, and taking adjoints gives~$\|XA\|_4\le\|X\|_4$. With~$A=I_n\otimes p_0$ we obtain~$\|AXA\|_4\le\|X\|_4$.
+
+Let~$E\colon p_0\mathcal Pp_0\to\mathcal B$ be the trace-preserving conditional expectation~\cite[Theorem~9.1.2]{APnotes}. It is a positive projection onto~$\mathcal B$ satisfying
+\begin{equation*}
+  \widetilde\rho(E(X))=\widetilde\rho(X)\,,\qquad E(AXB)=A E(X) B
+  \qquad(X\in p_0\mathcal Pp_0,\ A,B\in\mathcal B)\,.
+\end{equation*}
+For~$n\in\N$, the map~$E_n=\id_{M_n}\otimes E$ is the trace-preserving conditional expectation from~$M_n\bar\otimes p_0\mathcal Pp_0$ onto~$M_n\bar\otimes\mathcal B$, since the orthogonal projection in~$L^2$ acts entry by entry. The identity~$E(AXB)=AE(X)B$ and positivity of~$E$ give
+\begin{equation*}
+       E(X^*X)-E(X)^*E(X)
+                    =E\big((X-E(X))^*(X-E(X))\big)\ge0\,.
+\end{equation*}
+For~$X\in M_n\bar\otimes p_0\mathcal Pp_0$ write~$\rho_n=\Tr_n\otimes\widetilde\rho$. Applying~$E_n(Z)^*E_n(Z)\le E_n(Z^*Z)$ at~$Z=X$ and~$Z=X^*X$ as in Lemma~\ref{lem:tail} gives
+\begin{equation*}
+ \|E_n(X)\|_4^4\le\rho_n(E_n(X^*X)^2)
+ \le\rho_n(E_n((X^*X)^2))=\|X\|_4^4\,.
+\end{equation*}
+By density, compression extends to a complete contraction from~$L^4(\mathcal P)$ to~$L^4(p_0\mathcal Pp_0)$, and~$E$ extends to one from~$L^4(p_0\mathcal Pp_0)$ to~$L^4(\mathcal B)$. Thus the finite-rank maps~$S_i\colon L^4(\mathcal B)\to L^4(\mathcal B)$ defined below are complete contractions.
+\begin{equation*}
+    S_i X=E\big(p_0(\id_{M_l}\otimes T_i)(X)p_0\big)\,.
+\end{equation*}
+Since~$E(p_0Xp_0)=X$ for~$X\in L^4(\mathcal B)$, we have
+\begin{equation*}
+    \|S_iX-X\|_4\le\|(\id_{M_l}\otimes T_i)X-X\|_4\longrightarrow0\,.
+\end{equation*}
+Finally, normalizing the trace on~$\mathcal B$ multiplies all its~$L^4$-norms by~$\widetilde\rho(p_0)^{-1/4}$, at every matrix level. Thus~$\|S_i\|_{\cb}\le1$ on~$L^4(\mathcal B)$ and~$\|S_iX-X\|_4\to0$ still hold for the normalized trace.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:embedding}]
+Fix an integer~$r\ge5$. We will use a lattice in~$\SL_r(\R)$ which maps injectively into~$\PSL_r(\Z)$. Let
+\begin{equation*}
+        \Lambda=\ker\big(\SL_r(\Z)\longrightarrow \SL_r(\Z/3\Z)\big)\,.
+\end{equation*}
+It has finite index in~$\SL_r(\Z)$, hence is a lattice by~\cite[Theorem~7.0.1]{Morris}. The center of~$\SL_r(\Z)$ consists of the scalar matrices it contains, since a matrix commuting with all the elementary transvections is scalar. The scalar~$-I$ is distinct from~$I$ modulo~$3$. Thus~$\Lambda$ injects into~$\PSL_r(\Z)$, and~$\VN(\Lambda)$ embeds as a unital von Neumann subalgebra of~$\VN(\PSL_r(\Z))$. Indeed, the left regular representation of~$\PSL_r(\Z)$ restricts to a direct sum of copies of the left regular representation of~$\Lambda$, one on each~$\ell^2(\Lambda g)$ for~$\Lambda g\in\Lambda\backslash\PSL_r(\Z)$.
+
+We apply de Laat and de la Salle~\cite[Theorem~4.1]{dLdS} with~$n=4$. The hypotheses on the rank parameter and the exponent hold since~$r\ge2n-3=5$ and~$4>2+2/(n-2)=3$. Thus there is no sequence~$(v_j)_{j\ge1}$ in~$C_0(\SL_r(\R))$ such that
+\begin{equation*}
+ v_j(g)\to1\quad(g\in\SL_r(\R)),\qquad
+ \sup_j\|\check v_j\|_{MS^4(L^2(\SL_r(\R)))}<\infty\,.
+\end{equation*}
+If~$\SL_r(\R)$ had~$\mathrm{AP}^{\mathrm{Schur}}_{4,\cb}$, we could choose an increasing compact exhaustion~$(C_j)_{j\ge1}$ of~$\SL_r(\R)$ and a net~$(w_i)$ in~\eqref{eq:SchurAP} with~$\sup_i\|\check w_i\|_{\cb MS^4}<\infty$. For each~$j\in\N$ we could then select~$v_j=w_{i(j)}$ with~$\sup_{g\in C_j}|v_j(g)-1|<1/j$. Since~$A(\SL_r(\R))\subset C_0(\SL_r(\R))$ and~$\|\check v_j\|_{MS^4}\le\|\check v_j\|_{\cb MS^4}$, this would contradict~\cite[Theorem~4.1]{dLdS}. Hence~$\Lambda^{\Sch}_{4,\cb}(\SL_r(\R))=\infty$. By~\cite[Theorem~2.5 and Corollary~3.13]{LdS},
+\begin{equation}\label{eq:obstruction}
+                    L^4(\VN(\Lambda))\ \text{fails the OAP}\,.
+\end{equation}
+
+To compare traces, recall that a finite factor is a von Neumann algebra with scalar center and a faithful normal tracial state. For~$\VN(\PSL_r(\Z))$ we have the group trace, so it remains to check the center. If the image of~$g\in\SL_r(\Z)$ has finite conjugacy class, the centralizer of the image of~$g$ has finite index in~$\PSL_r(\Z)$. For each~$1\le i,j\le r$ with~$i\ne j$, let~$e_{ij}$ be the matrix unit with a one in position~$(i,j)$. The cyclic subgroup generated by the image of~$I+e_{ij}$ meets the centralizer in a subgroup of finite index. Thus for some integer~$k\ge1$, depending on~$i,j$, the image of~$(I+e_{ij})^k=I+k e_{ij}$ commutes with the class of~$g$. Lifting to~$\SL_r(\Z)$ gives
+\begin{equation*}
+      g(I+k e_{ij})g^{-1}=\pm(I+k e_{ij})\,.
+\end{equation*}
+Taking the matrix trace gives~$r=\pm r$, so the sign is positive. Hence~$g$ commutes with every off-diagonal matrix unit and is scalar. Thus every nonidentity element of~$\PSL_r(\Z)$ has an infinite conjugacy class. Fourier coefficients of a central element are constant on conjugacy classes and square summable, so such an element is scalar. This argument also proves factoriality for~$\SL_3(\Z)=\PSL_3(\Z)$.
+
+\Needspace{5\baselineskip}
+Suppose now that for some~$l\in\N$ the map~$\pi\colon\VN(\PSL_r(\Z))\to M_l\bar\otimes\VN(\Gamma)$ is a normal injective $*$-homomorphism. Let~$p_0=\pi(1)$ and~$\widetilde\tau=\Tr_l\otimes\tau_\Gamma$, where~$\tau_\Gamma$ is the group trace. The map~$X\mapsto\widetilde\tau(\pi(X))/\widetilde\tau(p_0)$ is a tracial state on~$\VN(\PSL_r(\Z))$. By uniqueness of the tracial state on a finite factor~\cite[Proposition~4.1.3]{APnotes},
+\begin{equation*}
+     \frac{\widetilde\tau(\pi(X))}{\widetilde\tau(p_0)}
+           =\tau_{\PSL_r(\Z)}(X)\qquad\big(X\in\VN(\PSL_r(\Z))\big)\,.
+\end{equation*}
+For~$X\in\VN(\Lambda)$, the restriction of~$\tau_{\PSL_r(\Z)}$ equals~$\tau_\Lambda$ since the group traces agree on every~$\lambda_g$, $g\in\Lambda$. Thus~$\pi$ identifies the two tracial~$L^4$-spaces of~$\VN(\Lambda)$ and its image isometrically at every matrix level. Theorem~\ref{thm:main} and Lemma~\ref{lem:inherit} would give the CCAP on~$L^4(\VN(\Lambda))$, contradicting~\eqref{eq:obstruction}.
+
+Finally, suppose that there is a normal $*$-isomorphism
+\begin{equation*}
+ \theta\colon\VN(\PSL_r(\Z))\bar\otimes B(\ell^2(\N))
+ \longrightarrow\VN(\SL_3(\Z))\bar\otimes B(\ell^2(\N))\,.
+\end{equation*}
+Write~$(e_{ij})_{i,j\in\N}$ for the matrix units in~$B(\ell^2(\N))$. Since~$1\otimes e_{11}$ is a finite projection, so is~$q=\theta(1\otimes e_{11})$. The algebra~$\VN(\SL_3(\Z))\bar\otimes B(\ell^2(\N))$ is a type~$\mathrm{II}_\infty$ factor with separable predual. By~\cite[Corollary~8.3.5]{APnotes}, its product trace satisfies~$(\tau_{\SL_3(\Z)}\otimes\Tr)(q)<\infty$. Choose~$l\in\N$ with~$l\ge(\tau_{\SL_3(\Z)}\otimes\Tr)(q)$. By comparison of projections~\cite[Proposition~8.3.8]{APnotes} there exists a partial isometry~$v\in\VN(\SL_3(\Z))\bar\otimes B(\ell^2(\N))$ with
+\begin{equation*}
+       v^*v=q\,,\qquad vv^*\le1\otimes\sum_{i=1}^{l}e_{ii}\,.
+\end{equation*}
+Then~$X\mapsto v\theta(X\otimes e_{11})v^*$ embeds~$\VN(\PSL_r(\Z))$ into~$\VN(\SL_3(\Z))\bar\otimes M_l$. Interchanging the tensor factors gives a normal embedding into~$M_l\bar\otimes\VN(\SL_3(\Z))$, contradicting the case~$\Gamma=\SL_3(\Z)$ proved above.
+\end{proof}
+
+\section{Schur approximation and endpoint multipliers}\label{sec:schur}
+
+We apply~\eqref{eq:sector} in Section~\ref{sec:geometry} and Lemma~\ref{lem:fejer} in Section~\ref{sec:approx} to Schur multipliers on~$G=\SL_3(F)$. Averaging translates of modified Fej\'er means gives the functions~$\phi_j\in A(G)\cap C_c(G)$ of Corollary~\ref{cor:schur}. From~$e^{-t\psi}$, $t>0$, we also construct individual Schur multipliers on~$\SL_3(\R)$ and on~$\sph$ bounded exactly for~$4/3\le p\le4$.
+
+\subsection{From Fourier to Schur multipliers}\label{subsec:finite}
+
+To prove~\eqref{eq:transfer}, we use diagonal unitaries to compare~$T_m$ with entrywise multiplication by~$[m(x^{-1}y)]_{x,y\in E}$ for finite~$E\subset G$. Proposition~\ref{prop:finite} then gives the norm estimate on~$S^p(L^2(G))$.
+
+For~$1\le p\le\infty$, nonempty finite sets~$I,J$ and a scalar matrix~$[b_{ij}]_{i\in I,j\in J}$ we use the norm
+\begin{equation*}
+   \|[b_{ij}]\|_{\cb MS^p}
+      =\sup_{n\ge1}\ \sup_{X\ne0}
+        \frac{\|[b_{ij}X_{ij}]\|_{S^p}}{\|X\|_{S^p}}\,.
+\end{equation*}
+Here~$X=[X_{ij}]$ ranges over block matrices with entries in~$M_n$, viewed as operators from~$\ell^2(J)\otimes\C^n$ to~$\ell^2(I)\otimes\C^n$. Taking only~$n=1$ gives the ordinary multiplier norm.
+
+For a scalar symbol~$B=[b_{ij}]$ the trace pairing at block size~$n\in\N$ satisfies
+\begin{equation*}
+     \Tr(Y^*M_B X)=\Tr\big((M_{\overline B}Y)^*X\big)
+\end{equation*}
+for all block matrices~$X,Y$ of the same size. For a real matrix~$B$ and~$1/p+1/p'=1$, trace duality at each block size gives
+\begin{equation*}
+ \|B\|_{MS^p}=\|B\|_{MS^{p'}},\qquad
+ \|B\|_{\cb MS^p}=\|B\|_{\cb MS^{p'}}\,.
+\end{equation*}
+We record the Schatten norm inequalities used for duality and interpolation.
+
+\Needspace{13\baselineskip}
+\begin{lemma}\label{lem:schatten-norms}
+Let~$1\le p\le\infty$ and~$1/p+1/p'=1$, with~$1/\infty=0$. For a compact operator~$X$ of class~$S^p$ between Hilbert spaces and bounded operators~$A,B$ for which the product is defined,
+\begin{equation*}
+   \|AXB\|_{S^p}\le\|A\|_{\op}\|X\|_{S^p}\|B\|_{\op}\,.
+\end{equation*}
+For finite rectangular matrices~$X,Y$ of the same size,
+\begin{equation*}
+   \|X\|_{S^p}=\sup_{\|Y\|_{S^{p'}}\le1}|\Tr(Y^*X)|\,.
+\end{equation*}
+If~$T$ is a linear map on this matrix space, write~$\|T\|_{p\to p}$ for its norm on~$S^p$. For~$1\le p_0<p_1\le\infty$ and~$0<\theta<1$ we have
+\begin{equation*}
+   \|T\|_{p\to p}\le\|T\|_{p_0\to p_0}^{1-\theta}\|T\|_{p_1\to p_1}^{\theta}
+   \qquad\text{if}\qquad \frac1p=\frac{1-\theta}{p_0}+\frac{\theta}{p_1}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For~$k\in\N$ the $k$th singular value satisfies
+\begin{equation*}
+    s_k(X)=\inf_{\operatorname{rank} R<k}\|X-R\|_{\op}\,.
+\end{equation*}
+Indeed, the truncation~$R$ of a singular value decomposition of~$X$ to the first~$k-1$ singular values (or all nonzero singular values if~$\operatorname{rank}X<k$) satisfies~$\|X-R\|_{\op}=s_k(X)$. If~$s_k(X)>0$, every operator~$R$ of rank less than~$k$ annihilates a unit vector~$v$ in the span of the first~$k$ right singular vectors, so~$\|(X-R)v\|=\|Xv\|\ge s_k(X)$. Since~$\operatorname{rank}(ARB)<k$, we obtain~$s_k(AXB)\le\|A\|_{\op}s_k(X)\|B\|_{\op}$. Taking the~$\ell^p$-norm over~$k$ gives the estimate for~$\|AXB\|_{S^p}$.
+
+For duality use singular vector bases for~$X$, so that~$\Tr(Y^*X)=\sum_k\overline{Y_{kk}}s_k(X)$. After padding~$Y$ by zeros to a square of size~$m$, we have
+\begin{equation*}
+   \diag(Y_{11},\ldots,Y_{mm})
+       =2^{-m}\sum_{\varepsilon\in\{-1,1\}^m}D_\varepsilon YD_\varepsilon\,,
+       \qquad D_\varepsilon=\diag(\varepsilon_1,\ldots,\varepsilon_m)\,.
+\end{equation*}
+Since~$D_\varepsilon$ is unitary, $\|\diag(Y_{11},\ldots,Y_{mm})\|_{S^{p'}}\le\|Y\|_{S^{p'}}$. Only the diagonal entries of~$Y$ occur in~$\Tr(Y^*X)$ in the singular vector bases of~$X$. Taking the supremum over~$\|(Y_{kk})_k\|_{\ell^{p'}}\le1$ therefore gives~$\|(s_k(X))_k\|_{\ell^p}=\|X\|_{S^p}$.
+
+For interpolation take polar decompositions~$X=V|X|$ and~$Y=W|Y|$ with~$\|X\|_{S^p}=\|Y\|_{S^{p'}}=1$. Set~$r(z)=(1-z)/p_0+z/p_1$ on the closed strip~$0\le\Rea z\le1$. As in Lemma~\ref{lem:interval}, consider the scalar function
+\begin{equation*}
+   f(z)=\Tr\big(|Y|^{p'(1-r(z))}W^*T(V|X|^{p r(z)})\big)\,.
+\end{equation*}
+We set all powers of a zero singular value equal to zero. The positive singular values of~$X,Y$ contribute only finitely many exponentials of affine functions of~$z$ with real coefficients. Thus~$f$ is bounded and continuous on the strip and holomorphic inside. On~$\Rea z=j$, $j=0,1$, the nonzero singular values of~$V|X|^{p r(z)}$ are~$s_k(X)^{p/p_j}$ for~$s_k(X)>0$. Its~$S^{p_j}$-norm is therefore one, including when~$p_j=\infty$. Likewise~$|Y|^{p'(1-r(z))}W^*$ has norm one at the conjugate exponent~$p_j'$. Duality gives~$|f(z)|\le\|T\|_{p_j\to p_j}$ on each boundary line. Since~$r(\theta)=1/p$, the three-lines theorem yields
+\begin{equation*}
+  |\Tr(Y^*T(X))|=|f(\theta)|
+     \le\|T\|_{p_0\to p_0}^{1-\theta}\|T\|_{p_1\to p_1}^{\theta}\,.
+\end{equation*}
+Taking the supremum over~$X,Y$ proves the interpolation estimate.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{proposition}[{\cite[Theorem~1.19]{LdS}}]\label{prop:finite}
+Let~$X$ be a nonempty locally compact Hausdorff space with a $\sigma$-finite Radon measure~$\mu$ of full support. For every bounded continuous~$B\colon X\times X\to\C$ and~$1\le p\le\infty$,
+\begin{equation}\label{eq:finite}
+  \begin{aligned}
+      \|B\|_{\cb MS^p(L^2(X,\mu))}
+        &=\sup_{E\subset X\text{ finite}}\|[B(x,y)]_{x,y\in E}\|_{\cb MS^p}\\
+        &=\sup_{(x_i),(y_j)}\|[B(x_i,y_j)]_{i\in I,j\in J}\|_{\cb MS^p}\,,
+  \end{aligned}
+\end{equation}
+where the supremum over~$(x_i),(y_j)$ ranges over all finite families~$(x_i)_{i\in I},(y_j)_{j\in J}$ in~$X$, allowing repetitions. Both equalities hold for the ordinary multiplier norm if each family is required to consist of distinct points.
+\end{proposition}
+
+\begin{proof}
+By~\cite[Theorem~1.19]{LdS}, the completely bounded norm of~$M_B$ on~$S^p(L^2(X,\mu))$ is the supremum of~$\|[B(x,y)]_{x,y\in E}\|_{\cb MS^p}$ over finite~$E\subset X$, as in~\eqref{eq:finite}. The theorem also gives the equality for the ordinary norm. Each square occurs among the rectangular restrictions by taking both families to be the same enumeration of~$E$.
+
+For the converse, fix finite families~$(x_i)_{i\in I},(y_j)_{j\in J}$ and set~$E=\{x_i:i\in I\}\cup\{y_j:j\in J\}$. Let~$m$ be the largest number of occurrences of any point in either family. Choose~$r_i,s_j\in\{1,\ldots,m\}$ so that~$i\mapsto(x_i,r_i)$ and~$j\mapsto(y_j,s_j)$ are injective. For~$n\in\N$ and a block matrix~$Z=[Z_{ij}]_{i\in I,j\in J}$ with~$Z_{ij}\in M_n$, define a square matrix~$\widetilde Z$ on~$E\times\{1,\ldots,m\}$ by
+\begin{equation*}
+ \widetilde Z_{(x_i,r_i),(y_j,s_j)}=Z_{ij}\qquad(i\in I,\ j\in J)
+\end{equation*}
+and put zero in every other block. Grouping the indices by their first coordinates gives an~$E\times E$ matrix with blocks in~$M_{mn}$. For each~$(x,y)\in E\times E$, multiplying the~$(x,y)$ block by~$B(x,y)$ multiplies every~$Z_{ij}$ with~$x_i=x$ and~$y_j=y$ by~$B(x_i,y_j)$. Since permutations of rows and columns and extension by zero preserve nonzero singular values, we have
+\begin{equation*}
+ \|[B(x_i,y_j)Z_{ij}]_{i,j}\|_{S^p}
+ \le\|[B(x,y)]_{x,y\in E}\|_{\cb MS^p}\,\|Z\|_{S^p}\,.
+\end{equation*}
+Taking the supremum over~$n$ and~$Z\ne0$ proves~\eqref{eq:finite}. If neither family has repetitions, we can take~$m=n=1$ for the ordinary norm and use~$\|[B(x,y)]_{x,y\in E}\|_{MS^p}$ on the right.
+\end{proof}
+
+Write~$G_{\mathrm d}$ for~$G$ equipped with the discrete topology. We use Haar measure on~$G$ for the Schur norm and compute~$\|T_m\|_{\cb}$ on~$L^p(\VN(G_{\mathrm d}))$ with the canonical trace. For every bounded continuous~$m\colon G\to\C$ and~$1\le p<\infty$,
+\begin{equation}\label{eq:transfer}
+       \|\check m\|_{\cb MS^p(L^2(G))}
+           \le \|T_m\|_{\cb}\,.
+\end{equation}
+To prove~\eqref{eq:transfer}, let~$n\in\N$, let~$E\subset G$ be finite and~$X=[X_{xy}]_{x,y\in E}$ have entries in~$M_n$. With~$\lambda_x$ the regular unitaries of~$G_{\mathrm d}$, form the block diagonal unitary~$D=\diag(I_n\otimes\lambda_x)_{x\in E}$. Then
+\begin{align*}
+     D^*(X\otimes1)D&=[X_{xy}\otimes\lambda_{x^{-1}y}]_{x,y\in E}\,,\\
+     (\id\otimes T_m)\big(D^*(X\otimes1)D\big)
+       &=D^*\big([m(x^{-1}y)X_{xy}]_{x,y\in E}\otimes1\big)D\,.
+\end{align*}
+With trace~$\Tr_{n|E|}\otimes\tau$, conjugation by~$D$ preserves the~$L^p$-norm. Since~$\tau(1)=1$, we have~$\|D^*(Z\otimes1)D\|_p=\|Z\|_{S^p}$ for every~$Z\in M_{n|E|}$. Applying this identity to~$X$ and~$[m(x^{-1}y)X_{xy}]_{x,y\in E}$ and using~\eqref{eq:amplification} at size~$n|E|$ gives
+\begin{equation*}
+   \|[m(x^{-1}y) X_{xy}]_{x,y\in E}\|_{S^p}
+     \le \|T_m\|_{\cb}\|X\|_{S^p}\,.
+\end{equation*}
+Proposition~\ref{prop:finite} now gives~\eqref{eq:transfer}. The same argument works for a countable discrete group with counting measure, in particular for a lattice.
+
+For~$a>0$ and~$n\in\N$ let~$f_n=F_n\circ\psi$ be given on~$G$ by~\eqref{eq:taylor}--\eqref{eq:fejer}. For~$\zeta\in\Sigma$ set~$m_\zeta(g)=e^{-\zeta\psi(g)}$. Applying~\eqref{eq:transfer} with the bounds on~$G_{\mathrm d}$ from Theorem~\ref{thm:geometry} and Lemma~\ref{lem:fejer}, we obtain
+\begin{equation}\label{eq:schur-semigroup}
+ \|\check m_\zeta\|_{\cb MS^4(L^2(G))}=1\,,\qquad
+ \|\check f_n\|_{\cb MS^4(L^2(G))}=1\,.
+\end{equation}
+The norms in~\eqref{eq:schur-semigroup} are at least one by~\eqref{eq:finite} with~$E=\{e\}$, since~$m_\zeta(e)=f_n(e)=1$. For the real symbols~$f_n$ and~$m_t$, $t\ge0$, we obtain
+\begin{equation*}
+    \|\check f_n\|_{\cb MS^p(L^2(G))}
+        =\|\check m_t\|_{\cb MS^p(L^2(G))}=1\qquad(4/3\le p\le4)\,.
+\end{equation*}
+Indeed, for~$v=f_n$ or~$v=m_t$ and finite~$E\subset G$, the matrix~$[\check v(x,y)]_{x,y\in E}$ is real. Its completely bounded Schur norm at~$p=4/3$ equals its norm at~$p=4$ by trace duality. Interpolating at each block size, then taking the suprema over block sizes and~$E$ in~\eqref{eq:finite}, gives the upper bound one. The restriction to~$E=\{e\}$ gives equality.
+
+\subsection{Compactly supported approximants}
+
+In Lemma~\ref{lem:tail} the normalization of~$f\ind_B$ depends on~$\|f\ind_{\Gamma\setminus B}\|_1$. On~$G$ we instead average right translates against a compactly supported probability density~$\kappa$. By~\eqref{eq:plateau-split} we can then change~$f_n$ to a function~$v$ equal to one on a prescribed compact set and zero outside a larger compact set, with an increase of at most~$\|\kappa\|_2\|v-f_n\|_2$ in the norm bound for the averaged multiplier.
+
+\begin{proposition}\label{prop:plateau}
+For every compact~$C\subset G$ and every~$\varepsilon>0$ there is a function~$\phi\in A(G)\cap C_c(G)$ with
+\begin{equation}\label{eq:plateau}
+  0\le\phi\le1\,,\qquad \phi|_C=1\,,\qquad
+       \sup_{4/3\le p\le4}\|\check\phi\|_{\cb MS^p(L^2(G))}\le1+\varepsilon\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose a nonnegative~$\kappa\in C_c(G)$ of integral one for left Haar measure~$\mu$. For real~$v\in L^2(G)$ put
+\begin{equation*}
+   \phi_v(g)=\int_G\kappa(h)v(gh)\,d\mu(h)=\ip{\lambda(g)\kappa}{v}\,.
+\end{equation*}
+The identity~$\phi_v(g)=\ip{\lambda(g)\kappa}{v}$ follows by the substitution~$x=gh$ and the fact that~$v$ is real. Here~$\lambda$ acts on~$L^2(G,\mu)$, so~$\phi_v\in A(G)$. To prove~\eqref{eq:plateau}, we will choose~$v$ with~$\|\kappa\|_2\|v-f_n\|_2<\varepsilon$ and use the estimate
+\begin{equation}\label{eq:plateau-split}
+  \|\check\phi_v\|_{\cb MS^p}
+   \le \|\check\phi_{f_n}\|_{\cb MS^p}+\|\check\phi_{v-f_n}\|_{\cb MS^p}
+   \le 1+\|\kappa\|_2\|v-f_n\|_2\,.
+\end{equation}
+
+First choose~$a$ so large that~$2a\,2^{-2/3}>c_0$, where~$c_0$ is from~\eqref{eq:volume}. For each~$n$, splitting~$G$ into the sets~$j\le\psi<j+1$ gives, by~\eqref{eq:fejer-bounds},
+\begin{equation*}
+    \|f_n\|_2^2
+       \le 4^n\sum_{j=0}^\infty C_0 e^{c_0(j+1)}e^{-2a\,2^{-2/3}j}<\infty\,.
+\end{equation*}
+To prove~\eqref{eq:plateau-split}, fix~$4/3\le p\le4$ and finite families~$(x_i)_{i\in I},(y_j)_{j\in J}$ in~$G$. For fixed~$h\in G$, apply Proposition~\ref{prop:finite} to~$\check f_n$ at the row points~$x_i$ and column points~$y_jh$. Interpolating~\eqref{eq:schur-semigroup} with the bound at~$p=4/3$ gives
+\begin{equation*}
+ \|[f_n(x_i^{-1}y_jh)]_{i,j}\|_{\cb MS^p}\le1\,.
+\end{equation*}
+Averaging in~$h$ against~$\kappa(h)\,d\mu(h)$ and taking the supremum over the families in~\eqref{eq:finite} yields~$\|\check\phi_{f_n}\|_{\cb MS^p}\le1$.
+
+To estimate~$\|\check\phi_{v-f_n}\|_{\cb MS^p}$, put~$w=v-f_n$. For~$i\in I$ and~$j\in J$ we have
+\begin{equation*}
+       \phi_w(x_i^{-1}y_j)=\ip{\lambda(y_j)\kappa}{\lambda(x_i)w}\,.
+\end{equation*}
+Define
+\begin{align*}
+ V\colon\ell^2(J)&\to\ell^2(J)\otimes L^2(G)\,,& V e_j&=e_j\otimes\lambda(y_j)\kappa\,,\\
+ W\colon\ell^2(I)&\to\ell^2(I)\otimes L^2(G)\,,& W e_i&=e_i\otimes\lambda(x_i)w\,.
+\end{align*}
+The images of the basis vectors under each map are orthogonal. Hence~$\|V\|_{\op}=\|\kappa\|_2$ and~$\|W\|_{\op}=\|w\|_2$. For~$X\colon\ell^2(J)\to\ell^2(I)$ we have
+\begin{equation*}
+     [\phi_w(x_i^{-1}y_j)X_{ij}]_{i,j}=W^*(X\otimes I)V\,.
+\end{equation*}
+Replacing~$V,W$ by their tensor products with~$I_n$ (and permuting tensor factors) gives, for every~$n\in\N$ and~$X=[X_{ij}]$ with~$X_{ij}\in M_n$,
+\begin{equation*}
+ \|[\phi_w(x_i^{-1}y_j)X_{ij}]_{i,j}\|_{S^\infty}
+ \le\|w\|_2\|\kappa\|_2\|X\|_{S^\infty}\,.
+\end{equation*}
+Since~$\phi_w$ is real, the trace adjoint also multiplies the~$(i,j)$ block by~$\phi_w(x_i^{-1}y_j)$. Duality gives the bound~$\|w\|_2\|\kappa\|_2$ on~$S^1$. By interpolation and Proposition~\ref{prop:finite}, $\|\check\phi_{v-f_n}\|_{\cb MS^p}\le\|\kappa\|_2\|v-f_n\|_2$. Together with~$\|\check\phi_{f_n}\|_{\cb MS^p}\le1$, this proves~\eqref{eq:plateau-split}.
+
+Set~$D=C\supp\kappa$. Since~$\psi$ is bounded on~$D$, \eqref{eq:fejer-bounds} gives uniform convergence of~$f_n$ to one on~$D$. Thus~$\|(1-f_n)\ind_D\|_2\to0$ as~$n\to\infty$. For each fixed~$n$, we have~$f_n\in L^2(G)$, so~$\|f_n\ind_{G\setminus B}\|_2\to0$ as compact sets~$B$ increase to~$G$. We can therefore choose~$n$ and then a compact~$B\supset D$ such that
+\begin{equation*}
+      \|(1-f_n)\ind_D\|_2+\|f_n\ind_{G\setminus B}\|_2
+                              <\varepsilon/\|\kappa\|_2\,.
+\end{equation*}
+Taking~$v=\ind_D+f_n\ind_{B\setminus D}$ gives
+\begin{equation*}
+       v-f_n=(1-f_n)\ind_D-f_n\ind_{G\setminus B}\,.
+\end{equation*}
+For~$\phi=\phi_v$ we have~$0\le\phi\le1$ and~$\supp\phi\subseteq B(\supp\kappa)^{-1}$. If~$g\in C$ then~$gh\in D$ for all~$h\in\supp\kappa$, so~$\phi(g)=1$. Since~$\|v-f_n\|_2<\varepsilon/\|\kappa\|_2$, the bounds in~\eqref{eq:plateau-split} prove~\eqref{eq:plateau}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:schur}]
+For~$j\in\N$ apply Proposition~\ref{prop:plateau} with~$C_j=\{g:\htg(g)\le j\}$ and~$\varepsilon=1/j$. Each~$C_j$ is compact by the norm bounds in Lemma~\ref{lem:count}, and every compact subset of~$G$ is contained in some~$C_j$ by continuity of~$\htg$. Thus~$\phi_j\in A(G)\cap C_c(G)$ takes values in~$[0,1]$ and is identically one on~$C_j$. For any~$N\ge1$ the tail~$(\phi_j)_{j\ge N}$ is still an approximating sequence. Hence for~$4/3\le p\le4$,
+\begin{equation*}
+    \Lambda^{\Sch}_{p,\cb}(G)\le
+      \sup_{j\ge N}\|\check\phi_j\|_{\cb MS^p(L^2(G))}\le 1+1/N\,.
+\end{equation*}
+Letting~$N\to\infty$ gives~$\Lambda^{\Sch}_{p,\cb}(G)\le1$. Conversely, for every net~$(v_i)$ in~\eqref{eq:SchurAP}, restriction to~$\{e\}$ in~\eqref{eq:finite} gives
+\begin{equation*}
+ \sup_i\|\check v_i\|_{\cb MS^p(L^2(G))}
+ \ge\sup_i |v_i(e)|\ge\lim_i|v_i(e)|=1\,.
+\end{equation*}
+Thus~$\Lambda^{\Sch}_{p,\cb}(G)=1$ throughout~$[4/3,4]$. Equation~\eqref{eq:oldobstruction} excludes all other exponents. By~\cite[Theorem~2.5]{LdS}, $\Lambda^{\Sch}_{p,\cb}(\Gamma)=\Lambda^{\Sch}_{p,\cb}(G)$ for every lattice~$\Gamma$ in~$G$.
+
+To prove~$\Lambda^{\Sch}_{p,\cb}(\Gamma)\le1$ for a lattice~$\Gamma$ and~$4/3\le p\le4$, we can also apply~\eqref{eq:transfer} directly to the finitely supported~$u_n$ of Theorem~\ref{thm:main}. Indeed,~$u_n\in A(\Gamma)$ by Section~\ref{sec:applications}, and on a discrete group convergence on each finite set is uniform.
+\end{proof}
+
+\subsection{Multipliers with slow decay}\label{sec:examples}
+
+From now on~$G=\SL_3(\R)$ and~$K=\mathrm{SO}(3)$. We ask whether there is a single symbol whose Schur multiplier is bounded precisely for the exponents in Corollary~\ref{cor:schur}. We obtain such a symbol by averaging~$e^{-t\psi}$ over~$t>0$ with density~$e^{-t}$.
+
+\begin{corollary}\label{cor:slow-group}
+The~$K$-bi-invariant function~$u\colon G\to[0,1]$ given by~$u(g)=(1+\psi(g))^{-1}$ belongs to~$C_0(G)$. For~$1\le p\le\infty$ the Schur multiplier~$M_{\check u}$ is bounded on~$S^p(L^2(G))$ exactly when~$4/3\le p\le4$, and then its completely bounded norm is one.
+\end{corollary}
+
+\begin{proof}
+Continuity and bi-invariance follow from~\eqref{eq:height}, and~\eqref{eq:comparison} implies that~$u$ vanishes at infinity. For every~$g\in G$ we have
+\begin{equation*}
+               u(g)=\int_0^\infty e^{-t}e^{-t\psi(g)}\,dt\,.
+\end{equation*}
+Fix~$4/3\le p\le4$. For every finite~$E\subset G$, the estimate for~$m_t=e^{-t\psi}$ obtained by interpolating~\eqref{eq:schur-semigroup} gives
+\begin{equation*}
+ \|[\check u(x,y)]_{x,y\in E}\|_{\cb MS^p}
+ \le\int_0^\infty e^{-t}\|[\check m_t(x,y)]_{x,y\in E}\|_{\cb MS^p}\,dt\le1\,.
+\end{equation*}
+Here we used the triangle inequality at each matrix level. Proposition~\ref{prop:finite} and~$u(e)=1$ give~$\|\check u\|_{\cb MS^p(L^2(G))}=1$.
+
+For~$s\ge0$ put~$a_s=\diag(e^s,1,e^{-s})$. Then~$\htg(a_s)=2s$, so that
+\begin{equation*}
+                   u(a_s)\ge \frac1{1+2s}\,.
+\end{equation*}
+If~$M_{\check u}$ were bounded on~$S^p(L^2(G))$ for some~$4<p<\infty$, then~\cite[Lemma~5.2]{LdS} would give~$u(a_s)=O(e^{-\varepsilon s})$ for every~$0<\varepsilon<1/2-2/p$, contradicting~$u(a_s)\ge(1+2s)^{-1}$. Boundedness on~$S^\infty$ would imply boundedness on every~$S^p$ with~$4<p<\infty$ by interpolation with~$S^2$. Since~$\check u$ is real, boundedness for~$1\le p<4/3$ would imply boundedness at the conjugate exponent~$p'>4$ by trace duality. We apply interpolation and duality on finite restrictions using Proposition~\ref{prop:finite}.
+\end{proof}
+
+\subsection{Spherical multipliers at orthogonality}\label{subsec:sphere}
+
+Let~$\sigma$ be the rotation-invariant probability measure on the unit sphere~$\sph\subset\R^3$, and put~$\mathcal H=L^2(\sph,\sigma)$. For~$v\in C([-1,1])$ put
+\begin{equation*}
+         B_v(\xi,\eta)=v(\ip{\xi}{\eta})\qquad(\xi,\eta\in\sph)\,.
+\end{equation*}
+For~$4<p<\infty$, boundedness of~$M_{B_v}$ on~$S^p(\mathcal H)$ implies a H\"older estimate for~$v$ at~$t=0$, the value corresponding to orthogonal vectors. We will prove the estimate in~\eqref{eq:sphere-holder} and construct a symbol that violates it for every such~$p$.
+
+\begin{proposition}\label{prop:sphere-modulus}
+There is an even continuous function~$h\colon[-1,1]\to[0,1]$, smooth away from zero, such that~$h(0)=1$ and
+\begin{equation}\label{eq:sphere-modulus}
+         1-h(t)\asymp\frac1{\log\log(1/|t|)}\qquad(t\to0)\,.
+\end{equation}
+For~$1\le p\le\infty$, the Schur multiplier~$M_{B_h}$ is bounded on~$S^p(\mathcal H)$ exactly when~$4/3\le p\le4$. It is completely bounded throughout this interval.
+\end{proposition}
+
+We construct~$h$ as a weighted sum of functions~$h_R$ obtained from~$m_{1/R}(g)=e^{-\psi(g)/R}$. To make~$1-h_R(t)$ large even for small~$|t|$, we evaluate~$\check m_{1/R}$ at matrices with a ratio~$e^R$ between the largest and smallest singular values.
+
+For~$\xi\in\sph$ let~$P_\xi=\xi\xi^{\trp}$ denote the orthogonal projection onto~$\R\xi$. Given a real number~$R\ge3$, set
+\begin{equation}\label{eq:elongate}
+   A_R(\xi)=\exp\big(R(P_\xi-I/3)\big)
+       =e^{-R/3}\big(I+(e^R-1)P_\xi\big)\in G\,.
+\end{equation}
+The eigenvalue along~$\R\xi$ is~$e^{2R/3}$ and the eigenvalue on its orthogonal plane is~$e^{-R/3}$. For the product~$A_R(\xi)A_R(\eta)$ the two largest singular values agree when~$\xi\perp\eta$. For arbitrary~$\xi,\eta$, we compute their ratio in terms of~$|\ip{\xi}{\eta}|\sinh R$.
+
+\begin{lemma}\label{lem:sing}
+For~$R\ge3$ and~$\xi,\eta\in\sph$ let~$t=\ip{\xi}{\eta}$ and define~$s_R\colon[-1,1]\to[0,\infty)$ by~$s_R(t)=\operatorname{arsinh}(|t|\sinh R)$. The logarithms of the singular values of~$A_R(\xi)A_R(\eta)$ in decreasing order are
+\begin{equation}\label{eq:sing}
+        R/3+s_R(t)\,,\qquad R/3-s_R(t)\,,\qquad -2R/3\,.
+\end{equation}
+Consequently~$d_R(t)=\psi(A_R(\xi)A_R(\eta))$ defines an even continuous function on~$[-1,1]$, and
+\begin{equation}\label{eq:difference}
+  d_R(0)\le R\,,\qquad
+  \max\{0,s_R(t)-C_{\R}\}\le d_R(t)-d_R(0)\le 2s_R(t)
+\end{equation}
+with the constant~$C_{\R}$ of~\eqref{eq:comparison}.
+\end{lemma}
+
+\begin{proof}
+Choose a plane~$E\subset\R^3$ containing~$\xi,\eta$, also when they are collinear. The product~$A_R(\xi)A_R(\eta)$ acts on~$E^\perp$ as~$e^{-2R/3}I$, so
+\begin{equation*}
+      B=e^{-R/3}\big(A_R(\xi)A_R(\eta)\big)|_E
+\end{equation*}
+has determinant one. Write its singular values as~$e^s,e^{-s}$ with~$s\ge0$. By cyclicity of the trace on~$E$ and~$\Tr_E(P_\xi P_\eta)=t^2$,
+\begin{align*}
+      2+4\sinh^2s
+       &=\Tr_E(B^*B)\\
+       &=e^{-2R}\Tr_E\big((I+(e^{2R}-1)P_\xi)(I+(e^{2R}-1)P_\eta)\big)\\
+       &=e^{-2R}\big(2+2(e^{2R}-1)+(e^{2R}-1)^2t^2\big)\\
+       &=2+4t^2\sinh^2 R\,.
+\end{align*}
+Since~$s\ge0$, we obtain~$s=\operatorname{arsinh}(|t|\sinh R)=s_R(t)$. As~$s_R(t)\le R$, we have~$R/3-s_R(t)\ge-2R/3$, which proves the ordering in~\eqref{eq:sing}.
+
+The comparison~\eqref{eq:comparison} alone allows a loss of~$C_{\R}$. To prove~$d_R(t)\ge d_R(0)$ in~\eqref{eq:difference}, we use convexity in the logarithms of the singular values. Define~$L,\Phi\colon\R^3\to\R$ for~$u=(u_1,u_2,u_3)$ by
+\begin{equation*}
+    L(u)=\tfrac12\E\log\left(\sum_{i=1}^3 |V_i|^2e^{2u_i}\right),
+               \qquad \Phi(u)=L(u)+L(-u)\,,
+\end{equation*}
+where~$V$ has law~$\sigma$. By the diagonal decomposition of Lemma~\ref{lem:height},~$\psi(g)=\Phi(u)$ when~$u$ lists the logarithms of the singular values of~$g$. By permutation symmetry of the coordinates of~$V$, the function~$L$ is invariant under permutations. For~$u,v\in\R^3$ and~$0<\theta<1$, H\"older's inequality gives
+\begin{equation*}
+   \sum_i |V_i|^2 e^{2((1-\theta)u_i+\theta v_i)}
+   \le \left(\sum_i |V_i|^2e^{2u_i}\right)^{1-\theta}
+        \left(\sum_i |V_i|^2e^{2v_i}\right)^\theta .
+\end{equation*}
+Taking logarithms and expectations proves convexity of~$L$. Also~$|L(u)-L(v)|\le\|u-v\|_\infty$ since~$e^{-2\|u-v\|_\infty}\le e^{2u_i}/e^{2v_i}\le e^{2\|u-v\|_\infty}$ for each~$i$.
+
+By~\eqref{eq:sing},
+\begin{equation*}
+ d_R(t)=\Phi(R/3+s_R(t),R/3-s_R(t),-2R/3)\,.
+\end{equation*}
+In particular~$d_R$ is even and continuous. The map~$s\mapsto\Phi(R/3+s,R/3-s,-2R/3)$ is even, convex and~$2$-Lipschitz on~$\R$. Its minimum occurs at~$s=0$, so~$0\le d_R(t)-d_R(0)\le2s_R(t)$. Since~\eqref{eq:sing} gives~$\htg(A_R(\xi)A_R(\eta))=R+s_R(t)$, we obtain from~\eqref{eq:comparison} that~$d_R(0)\le R$ and~$d_R(t)\ge R+s_R(t)-C_{\R}$. Subtracting gives~$d_R(t)-d_R(0)\ge s_R(t)-C_{\R}$ and completes~\eqref{eq:difference}.
+\end{proof}
+
+\paragraph{Restriction of the semigroup.}
+By~\eqref{eq:difference}, $0\le d_R(t)-d_R(0)\le2R$ and~$e^{d_R(0)/R}\le e$. We therefore use time~$1/R$ and multiply~$e^{-d_R(t)/R}$ by~$e^{d_R(0)/R}$ to normalize its value at zero. For each~$R\ge3$ define~$h_R\colon[-1,1]\to(0,1]$ by
+\begin{equation}\label{eq:hr}
+            h_R(t)=\exp\left(-\frac{d_R(t)-d_R(0)}{R}\right).
+\end{equation}
+By Lemma~\ref{lem:sing} each~$h_R$ is continuous and even, with~$h_R(0)=1$. The kernels~$B_{h_R}$ arise from rectangular restrictions of~$\check m_{1/R}$. Indeed, take row points~$x=A_R(\xi)^{-1}$ and column points~$y=A_R(\eta)$ in~$G$. Then
+\begin{equation*}
+    B_{h_R}(\xi,\eta)=e^{d_R(0)/R}\check m_{1/R}(x,y)\,.
+\end{equation*}
+Antipodal points give repeated rows or columns, which are allowed in Proposition~\ref{prop:finite}. Since~$\|\check m_{1/R}\|_{\cb MS^p(L^2(G))}=1$ for~$4/3\le p\le4$ by interpolation from~\eqref{eq:schur-semigroup}, the bound~$e^{d_R(0)/R}\le e$ gives
+\begin{equation}\label{eq:sphere-uniform}
+     \sup_{R\ge3}\ \sup_{4/3\le p\le4}
+         \|B_{h_R}\|_{\cb MS^p(\mathcal H)}\le e\,.
+\end{equation}
+
+For~$0<|t|<1$ put~$r=\log(1/|t|)$. Since~$s_R(t)=\operatorname{arsinh}(e^{-r}\sinh R)$, we estimate~$1-h_R(t)$ separately for~$R\le r/2$ and~$R\ge2r$. For all sufficiently large~$r$ we claim
+\begin{align}
+   1-h_R(t)&\le e^{-r/2}&& (3\le R\le r/2)\,,\label{eq:early}\\
+   1-h_R(t)&\ge 1-e^{-1/3}&& (R\ge2r)\,.\label{eq:late}
+\end{align}
+For~$3\le R\le r/2$, the inequalities~$1-e^{-u}\le u$ and~$\operatorname{arsinh}u\le u$ for~$u\ge0$, together with~\eqref{eq:difference}, give~\eqref{eq:early} since
+\begin{equation*}
+       1-h_R(t)\le 2s_R(t)/R\le e^{R-r}/R\le e^{-r/2}\,.
+\end{equation*}
+For~$R\ge2r$ use~$\operatorname{arsinh}u\ge\log(2u)$ for~$u>0$ to obtain
+\begin{equation*}
+       s_R(t)\ge R-r+\log(1-e^{-2R})\ge R/2-1\,.
+\end{equation*}
+Now~$d_R(t)-d_R(0)\ge R/2-1-C_{\R}\ge R/3$ once~$r$ is large enough, proving~\eqref{eq:late}.
+
+\begin{corollary}\label{prop:no-common-modulus}
+Fix~$4/3\le p\le4$. The family of functions~$v\in C([-1,1])$ with~$\|B_v\|_{\cb MS^p(\mathcal H)}\le1$ is not equicontinuous at zero.
+\end{corollary}
+
+\begin{proof}
+For~$R\ge3$ put~$v_R=e^{-1}h_R$. By~\eqref{eq:sphere-uniform}, $\|B_{v_R}\|_{\cb MS^p(\mathcal H)}\le1$. For sufficiently large~$R$, \eqref{eq:late} at~$t=e^{-R/2}$ gives~$v_R(0)-v_R(e^{-R/2})\ge e^{-1}(1-e^{-1/3})$, although~$e^{-R/2}\to0$.
+\end{proof}
+
+To relate Corollary~\ref{prop:no-common-modulus} to de la Salle's regularity criterion~\cite[Theorem~1.4]{Kakeya}, recall that in dimension two its hypothesis requires a nondecreasing function~$\varepsilon\colon[0,1]\to[0,\infty)$ such that
+\begin{equation*}
+  |v(0)-v(t)|\le\varepsilon(|t|)\|B_v\|_{MS^p(\mathcal H)}
+           \quad (|t|\le1)\,,\qquad
+  \int_0^\delta \frac{\varepsilon(t)}{t|\log t|}\,dt<\infty
+\end{equation*}
+for all continuous real symbols~$v$ with bounded multiplier and some~$0<\delta<1$. Integrability and monotonicity imply~$\varepsilon(t)\to0$ as~$t\downarrow0$. For~$4/3\le p\le4$, we have~$\|B_{v_R}\|_{MS^p}\le\|B_{v_R}\|_{\cb MS^p}\le1$ for~$v_R=e^{-1}h_R$. Hence the lower bound on~$v_R(0)-v_R(e^{-R/2})$ contradicts~$\varepsilon(e^{-R/2})\to0$. We next prove that even a single symbol can violate the integrability condition.
+
+\begin{proof}[Proof of Proposition~\ref{prop:sphere-modulus}]
+We seek a convex combination of~$h_n$, $n\ge3$, for which~$1-h(t)$ has order~$1/\log r$ as~$r=\log(1/|t|)\to\infty$. In view of~\eqref{eq:early} and~\eqref{eq:late}, we choose weights proportional to~$1/(n(\log n)^2)$. Define~$c>0$ and~$h\colon[-1,1]\to[0,1]$ by
+\begin{equation*}
+         \sum_{n=3}^\infty\frac{c}{n(\log n)^2}=1\,,\qquad
+         h(t)=\sum_{n=3}^\infty\frac{c\,h_n(t)}{n(\log n)^2}\,.
+\end{equation*}
+Since~$0<h_n\le1$, the series defining~$h$ converges uniformly on~$[-1,1]$. Thus~$h$ is even and continuous, with values in~$[0,1]$ and~$h(0)=1$. For every~$4/3\le p\le4$ and~$N\ge3$, \eqref{eq:sphere-uniform} gives
+\begin{equation*}
+ \left\|\sum_{n=3}^N\frac{c B_{h_n}}{n(\log n)^2}\right\|_{\cb MS^p(\mathcal H)}
+ \le e\sum_{n=3}^N\frac{c}{n(\log n)^2}\le e\,.
+\end{equation*}
+On each finite restriction the entries converge to those of~$B_h$. At every fixed matrix level we may therefore pass to the limit in the Schatten norm. Proposition~\ref{prop:finite} gives~$\|B_h\|_{\cb MS^p(\mathcal H)}\le e$. For~$r=\log(1/|t|)$ sufficiently large, we use~\eqref{eq:late} for~$n\ge2r$ and~\eqref{eq:early} for~$3\le n\le r/2$ to obtain
+\begin{equation*}
+    (1-e^{-1/3})\sum_{n\ge 2r}\frac{c}{n(\log n)^2}
+         \le 1-h(t)
+         \le e^{-r/2}+\sum_{n>r/2}\frac{c}{n(\log n)^2}\,.
+\end{equation*}
+For~$s\ge3$, integral comparison gives
+\begin{equation*}
+ \sum_{n\ge s}\frac{c}{n(\log n)^2}
+ \asymp \int_s^\infty\frac{dx}{x(\log x)^2}=\frac1{\log s}\,.
+\end{equation*}
+The same comparison holds for~$n>s$. Taking~$s=2r$ and~$s=r/2$ and using~$e^{-r/2}=o(1/\log r)$ proves~\eqref{eq:sphere-modulus}. In particular, for~$0<\delta<e^{-e}$,
+\begin{equation*}
+   \int_0^\delta\frac{1-h(t)}{t|\log t|}\,dt=\infty\,,
+\end{equation*}
+since the substitution~$r=\log(1/t)$ gives an integral comparable near infinity to~$\int_{\log(1/\delta)}^\infty dr/(r\log r)=\infty$.
+
+\medskip
+\emph{Smoothness off zero.}
+For~$t>0$,~$s_R'(t)=(t^2+(\sinh R)^{-2})^{-1/2}$. All positive-order derivatives of~$s_R$ are therefore bounded uniformly in~$R\ge3$ on each~$[\delta,1]$ with~$\delta>0$. Each positive-order derivative of the function~$L$ in the proof of Lemma~\ref{lem:sing} is bounded on~$\R^3$. Indeed, for fixed~$V$ the first partial derivatives of~$\tfrac12\log\sum_i |V_i|^2e^{2u_i}$ are
+\begin{equation*}
+       w_i=\frac{|V_i|^2 e^{2u_i}}{\sum_{k=1}^3 |V_k|^2e^{2u_k}},
+       \qquad \partial_{u_j} w_i=2w_i(\delta_{ij}-w_j)\,.
+\end{equation*}
+Every higher derivative of the logarithm in~$L$ is a polynomial in~$w_1,w_2,w_3\in[0,1]$. The uniform bound for each such polynomial justifies differentiation under the expectation. Applying the chain rule to~$d_R(t)=\Phi(R/3+s_R(t),R/3-s_R(t),-2R/3)$ from~\eqref{eq:sing} and then to~\eqref{eq:hr}, we obtain, for every integer~$k\ge1$ and~$0<\delta<1$,
+\begin{equation*}
+ \sup_{R\ge3}\sup_{\delta\le t\le1}|h_R^{(k)}(t)|<\infty,\qquad
+ \sum_{n=3}^{\infty}\frac{c\sup_{\delta\le|t|\le1}|h_n^{(k)}(t)|}{n(\log n)^2}<\infty\,.
+\end{equation*}
+Here we used~$h_R\le1$ and evenness of~$h_R$. Thus we may differentiate the series defining~$h$ term by term on~$[-1,-\delta]$ and~$[\delta,1]$.
+
+\medskip
+\emph{Excluding larger exponents.}
+We show that~$M_{B_h}$ is unbounded on~$S^p(\mathcal H)$ for~$1\le p<4/3$ and~$4<p\le\infty$. For~$4<p<\infty$ and~$v\in C([-1,1])$ with bounded~$M_{B_v}$ on~$S^p(\mathcal H)$, we claim that
+\begin{equation}\label{eq:sphere-holder}
+   |v(0)-v(t)|\le C_p|t|^{1/2-2/p}\|B_v\|_{MS^p(\mathcal H)}
+                                  \qquad(|t|\le1/2)\,.
+\end{equation}
+For~$\xi\in\sph$ and~$s\in[-1/2,1/2]$ let~$\mu_{\xi,s}$ be uniform probability measure on the circle~$\{\eta\in\sph:\ip{\xi}{\eta}=s\}$. Define the averaging operator~$T_s\colon\mathcal H\to\mathcal H$ by~$T_s f(\xi)=\int f(\eta)\,d\mu_{\xi,s}(\eta)$, initially for continuous~$f$. Jensen's inequality and rotation invariance give~$\|T_s\|_{\op}\le1$. Lafforgue and de la Salle~\cite[Lemma~5.3]{LdS} prove
+\begin{equation*}
+           \|T_0-T_t\|_{S^p(\mathcal H)}\le C_p|t|^{1/2-2/p}
+                        \qquad (|t|\le1/2)\,.
+\end{equation*}
+
+The measures~$\mu_{\xi,s}$ are singular with respect to~$\sigma$. To use the definition of~$M_{B_v}$ on Hilbert--Schmidt operators, we first compose~$T_s$ with an averaging operator supported near the diagonal. For~$0<\epsilon<1$ let~$Q_\epsilon\colon\mathcal H\to\mathcal H$ have kernel~$q_\epsilon(z,\eta)=c_\epsilon\max\{0,1-\|z-\eta\|/\epsilon\}$, with~$c_\epsilon$ chosen to give each row integral one. The column integrals are also one, so~$\|Q_\epsilon\|_{\op}\le1$. The kernel~$q_\epsilon$ is continuous on~$\sph\times\sph$, so~$Q_\epsilon$ maps~$\mathcal H$ into continuous functions. By the definition of~$T_s$ and Fubini's theorem,~$T_s Q_\epsilon$ has kernel
+\begin{equation*}
+    k_{s,\epsilon}(\xi,\eta)=\int q_\epsilon(z,\eta)\,d\mu_{\xi,s}(z)\,.
+\end{equation*}
+The kernel~$k_{s,\epsilon}$ is bounded and nonnegative, and each row integrates to one. Whenever~$q_\epsilon(z,\eta)>0$ and~$\ip{\xi}{z}=s$, we have
+\begin{equation*}
+    |\ip{\xi}{\eta}-s|=|\ip{\xi}{\eta-z}|\le\|\eta-z\|<\epsilon\,.
+\end{equation*}
+Thus~$T_sQ_\epsilon\in S^2(\mathcal H)\subset S^p(\mathcal H)$, and for the constant unit vector~$\ind\in\mathcal H$ we have
+\begin{equation*}
+      \ip{M_{B_v}(T_sQ_\epsilon)\ind}{\ind}
+        =\iint v(\ip{\xi}{\eta})k_{s,\epsilon}(\xi,\eta)\,d\sigma(\xi)\,d\sigma(\eta)
+             \longrightarrow v(s)
+\end{equation*}
+as~$\epsilon\downarrow0$, with error bounded by~$\sup_{|u-s|\le\epsilon,\ |u|\le1}|v(u)-v(s)|$. To compare~$v(0)$ and~$v(t)$, we apply the inequality~$\|A\|_{\op}\le\|A\|_{S^p}$ to~$A=M_{B_v}((T_0-T_t)Q_\epsilon)$. We obtain
+\begin{align*}
+       \big|\ip{M_{B_v}((T_0-T_t)Q_\epsilon)\ind}{\ind}\big|
+         &\le\|M_{B_v}((T_0-T_t)Q_\epsilon)\|_{S^p}\\
+         &\le\|B_v\|_{MS^p(\mathcal H)}\|T_0-T_t\|_{S^p}\|Q_\epsilon\|_{\op}\\
+         &\le C_p |t|^{1/2-2/p}\|B_v\|_{MS^p(\mathcal H)}\,.
+\end{align*}
+Letting~$\epsilon\downarrow0$ proves~\eqref{eq:sphere-holder}. If~$M_{B_h}$ were bounded for some~$4<p<\infty$, then~\eqref{eq:sphere-holder} would give~$1-h(t)=O(|t|^{1/2-2/p})$, contrary to~\eqref{eq:sphere-modulus}. As in Corollary~\ref{cor:slow-group}, interpolation with~$S^2$ excludes~$p=\infty$ and trace duality excludes~$1\le p<4/3$.
+\end{proof}
+
+\appendix
+
+\section{Spherical multipliers at a single scale}\label{app:scale}
+
+The spherical symbols~$h_R$ of~\eqref{eq:hr} vary rapidly near orthogonality while their completely bounded multiplier norms remain uniformly bounded for~$4/3\le p\le4$ by~\eqref{eq:sphere-uniform}. Yet~\eqref{eq:difference} and~$s_R(t)\le R$ imply~$h_R(t)\ge e^{-2}$ for every~$t\in[-1,1]$. We now consider a family supported in shrinking neighborhoods of zero and determine the growth of its multiplier norms.
+
+As in Section~\ref{subsec:sphere}, let~$\mathcal H=L^2(\sph,\sigma)$ and~$B_v(\xi,\eta)=v(\ip{\xi}{\eta})$ for~$\xi,\eta\in\sph$. In this appendix~$b$ denotes a fixed even function in~$C_c^\infty(\R)$ supported in~$(-1,1)$, with~$0\le b\le1$ and~$b=1$ on~$[-1/2,1/2]$. For~$A\ge1$ define~$v_A\colon[-1,1]\to[0,1]$ by~$v_A(t)=b(At)$.
+
+\begin{proposition}\label{app:sharp}
+For every~$4/3\le p\le4$ and every~$A\ge1$,
+\begin{equation}\label{app:asymptotic}
+ \|B_{v_A}\|_{MS^p(\mathcal H)}
+ \asymp_{b,p}\|B_{v_A}\|_{\cb MS^p(\mathcal H)}
+ \asymp_{b,p}(1+\log A)^{|1/p-1/2|}\,.
+\end{equation}
+\end{proposition}
+
+We first estimate~$\|B_{v_A}\|_{\cb MS^4(\mathcal H)}$ by averaging fourth moments. The Schatten norm inequalities in Section~\ref{subsec:finite} then give the upper bound in~\eqref{app:asymptotic} by duality and interpolation. To bound~$\|B_{v_A}\|_{MS^p(\mathcal H)}$ from below, we use de la Salle's inequality~\eqref{app:test} relating spherical Schur multipliers to areas of unions of planar tubes.
+
+\subsection{An average of fourth moments}
+
+The factor~$1+\log A$ in~\eqref{app:momentbound} comes from integrating over pairs of distances between row and column parameters. We use the Fourier transform~$\widehat f(\xi)=\int_{\R^d}f(x)e^{-2\pi\mathrm i\langle x,\xi\rangle}\,dx$ for~$f\in L^1(\R^d)$, $d=1,2$. The probability measure~$d\mu(\tau)=d\tau/(\pi(1+\tau^2))$ on~$\R$ satisfies
+\begin{equation*}
+ \int_\R e^{-2\pi\mathrm i\tau t}\,d\mu(\tau)=e^{-2\pi |t|}\qquad(t\in\R).
+\end{equation*}
+Indeed, integrating the exponential on each half-line gives~$\widehat{e^{-2\pi|\cdot|}}(\tau)=1/(\pi(1+\tau^2))$, and Fourier inversion gives the stated integral of~$e^{-2\pi\mathrm i\tau t}$.
+
+\begin{lemma}\label{app:moment}
+Let~$I,J$ be finite sets and let~$s_i,x_j\in[-M,M]$ for~$i\in I$, $j\in J$, where~$M\ge1$. For~$A\ge1$, an integer~$n\ge1$ and a block matrix~$X=[X_{ij}]_{i\in I,j\in J}$ with~$X_{ij}\in M_n$, put
+\begin{equation*}
+ Y(\tau)=[e^{-2\pi\mathrm i A\tau s_i x_j}X_{ij}]_{i\in I,j\in J}\qquad(\tau\in\R).
+\end{equation*}
+Then
+\begin{equation}\label{app:momentbound}
+ \int_\R\|Y(\tau)\|_{S^4}^4\,d\mu(\tau)
+ \le C_M(1+\log A)\|X\|_{S^4}^4\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the expansion of~$\Tr((Y(\tau)Y(\tau)^*)^2)$, the product of the four phases on rows~$i,k$ and columns~$j,l$ is
+\begin{equation*}
+    \exp\big(-2\pi\mathrm i A\tau(s_i x_j-s_k x_j+s_k x_l-s_i x_l)\big)
+       =\exp\big(-2\pi\mathrm i A\tau(s_i-s_k)(x_j-x_l)\big)\,.
+\end{equation*}
+For a kernel~$Q\colon[0,\infty)^2\to\C$ set
+\begin{equation*}
+ \mathcal T_X(Q)=\sum_{i,k\in I}\sum_{j,l\in J}
+ Q(|s_i-s_k|,|x_j-x_l|)\,
+ \Tr_n(X_{ij}X_{kj}^*X_{kl}X_{il}^*).
+\end{equation*}
+Expanding~$\Tr((Y(\tau)Y(\tau)^*)^2)$ and integrating the phases gives
+\begin{equation*}
+ \int_\R\|Y(\tau)\|_{S^4}^4\,d\mu(\tau)=\mathcal T_X(Q_A),\qquad
+ Q_A(u,v)=e^{-2\pi Auv}\,.
+\end{equation*}
+The traces~$\Tr_n(X_{ij}X_{kj}^*X_{kl}X_{il}^*)$ need not be nonnegative, so the pointwise bound~$0\le Q_A\le1$ alone does not imply~$\mathcal T_X(Q_A)\le\mathcal T_X(1)=\|X\|_{S^4}^4$. To prove~\eqref{app:momentbound}, we express~$Q_A$ on~$[0,2M]^2$ as an integral of products of triangular functions. For each such product we can group the traces into fourth powers of Schatten norms.
+
+\medskip
+\emph{Products of triangular functions.}
+For~$r>0$ put~$L_r(u)=\max(1-u/r,0)$ for~$u\ge0$. With~$(L_r\otimes L_w)(u,v)=L_r(u)L_w(v)$ we claim that
+\begin{equation}\label{app:tent}
+ 0\le\mathcal T_X(L_r\otimes L_w)\le\|X\|_{S^4}^4\qquad(r,w>0).
+\end{equation}
+Partition~$\R$ into half-open intervals of length~$r$ by shifting the grid~$r\Z$ by a uniform random variable on~$[0,r)$. The probability that~$s_i$ and~$s_k$ lie in the same interval is~$L_r(|s_i-s_k|)$, since for a distance less than~$r$ the shifts that separate them have measure~$|s_i-s_k|$. Independently, we partition~$\R$ into intervals of length~$w$ for the~$x_j$. Let~$P_a$ project onto the row blocks with~$s_i$ in the interval indexed by~$a$ and~$Q_c$ onto the column blocks with~$x_j$ in the interval indexed by~$c$. We sum only over occupied intervals. By independence and the trace expansion,
+\begin{equation*}
+ \mathcal T_X(L_r\otimes L_w)=\E\sum_{a,c}\|P_a XQ_c\|_{S^4}^4\,.
+\end{equation*}
+For each fixed~$c$, the blocks~$P_a XQ_cX^*P_{a'}$ are orthogonal in~$S^2$ as the pair~$(a,a')$ varies. Retaining only~$a=a'$ gives
+\begin{equation*}
+ \sum_a\|P_a XQ_c\|_{S^4}^4
+ =\sum_a\|P_a XQ_cX^*P_a\|_{S^2}^2
+ \le\|XQ_cX^*\|_{S^2}^2=\|XQ_c\|_{S^4}^4.
+\end{equation*}
+Keeping the blocks~$Q_cX^*XQ_c$ in the Hilbert--Schmidt norm of~$X^*X$ gives
+\begin{equation*}
+  \sum_c\|XQ_c\|_{S^4}^4
+    =\sum_c\|Q_c X^*X Q_c\|_{S^2}^2\le\|X^*X\|_{S^2}^2=\|X\|_{S^4}^4\,.
+\end{equation*}
+Summing first in~$a$ and then in~$c$ gives~$\sum_{a,c}\|P_aXQ_c\|_{S^4}^4\le\|X\|_{S^4}^4$ for every pair of grids. Taking expectations proves~\eqref{app:tent}.
+
+\medskip
+\emph{Integral representation of the kernel.}
+Choose a smooth real function~$\chi\colon[0,\infty)\to\R$ equal to one on~$[0,2M]$ and zero on~$[4M,\infty)$. Put~$Q(r,w)=\chi(r)\chi(w)Q_A(r,w)$. Integration by parts gives
+\begin{equation*}
+ f(u)=\int_u^\infty(r-u)f''(r)\,dr
+     =\int_0^\infty L_r(u)\,r f''(r)\,dr
+\end{equation*}
+for every compactly supported~$C^2$ function~$f\colon[0,\infty)\to\R$ and every~$u\ge0$. Applying the identity first to~$u\mapsto Q(u,v)$ and then to~$v\mapsto\partial_r^2Q(r,v)$ gives
+\begin{equation*}
+ Q(u,v)=\int_0^\infty\!\!\int_0^\infty
+ L_r(u)L_w(v)\,rw\,\partial_r^2\partial_w^2 Q(r,w)\,dr\,dw .
+\end{equation*}
+The integral converges absolutely for fixed~$A$ by smoothness and compact support of~$Q$. All pairs~$(|s_i-s_k|,|x_j-x_l|)$ lie in~$[0,2M]^2$, where~$Q=Q_A$. Inserting the integral representation in the finite sum for~$\mathcal T_X(Q)$ and using~\eqref{app:tent} gives
+\begin{equation*}
+  |\mathcal T_X(Q_A)|\le\|X\|_{S^4}^4
+  \int_0^{4M}\!\!\int_0^{4M}|r^2w^2\partial_r^2\partial_w^2Q(r,w)|
+                  \,\frac{dr}{r}\frac{dw}{w}\,.
+\end{equation*}
+
+Put~$z=2\pi Arw$. Acting on functions of~$z$, both~$r\partial_r$ and~$w\partial_w$ equal~$z\partial_z$. Since~$r^2\partial_r^2=(r\partial_r)^2-r\partial_r$, and likewise for~$w$, the product rule gives
+\begin{equation*}
+ |r^2w^2\partial_r^2\partial_w^2Q(r,w)|
+ \le C_M\big(\ind_{[2M,4M]^2}(r,w)+(z+z^4)e^{-z}\big).
+\end{equation*}
+When all four derivatives act on~$\chi(r)\chi(w)$, the product~$r^2w^2\chi''(r)\chi''(w)$ vanishes outside~$[2M,4M]^2$. Whenever a derivative acts on~$e^{-z}$, repeated application of~$z\partial_z$ gives~$e^{-z}$ times a polynomial in~$z$ of degree at most four with zero constant term. Its absolute value is bounded by a constant times~$z+z^4$ for~$z\ge0$. The factors~$r^j\chi^{(j)}(r)$ and~$w^j\chi^{(j)}(w)$ are bounded for~$0\le j\le2$.
+
+The integral of~$\ind_{[2M,4M]^2}$ against~$dr\,dw/(rw)$ is~$(\log 2)^2$. For~$(z+z^4)e^{-z}$, the substitution~$z=2\pi Arw$ at fixed~$r$ gives~$dw/w=dz/z$ with~$0<z<8\pi AMr$. Writing~$D=2\pi A(4M)^2$, we obtain
+\begin{equation*}
+ \int_0^D(1+z^3)e^{-z}
+     \int_{z/(8\pi AM)}^{4M}\frac{dr}{r}\,dz
+ =\int_0^D(1+z^3)e^{-z}\log(D/z)\,dz
+ \le C_M(1+\log A).
+\end{equation*}
+Here~$\log(D/z)\le\log D+|\log z|$ and~$(1+z^3)e^{-z}|\log z|$ is integrable. Together with the integral~$(\log 2)^2$ over~$[2M,4M]^2$, this gives~$|\mathcal T_X(Q_A)|\le C_M(1+\log A)\|X\|_{S^4}^4$, proving~\eqref{app:momentbound}.
+\end{proof}
+
+\subsection{From the sphere to a matrix of phases}
+
+We apply Lemma~\ref{app:moment} in local coordinates on~$\sph\times\sph$. After Fourier inversion, the factors depending only on the row or only on the column act by diagonal unitaries. The remaining factor is~$e^{-2\pi\mathrm i A\tau s_i x_j}$, the phase in the definition of~$Y(\tau)$ in Lemma~\ref{app:moment}.
+
+\begin{lemma}\label{app:upper}
+For every~$A\ge1$,
+\begin{equation}\label{app:sphere}
+ \|B_{v_A}\|_{\cb MS^4(\mathcal H)}\le C_b(1+\log A)^{1/4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:finite}, we have to estimate
+\begin{equation*}
+ \big\|[b(A\langle\xi_i,\eta_j\rangle)X_{ij}]\big\|_{S^4}
+ \le C_b(1+\log A)^{1/4}\|X\|_{S^4}
+\end{equation*}
+for all finite families~$(\xi_i)_{i\in I},(\eta_j)_{j\in J}$ in~$\sph$, all~$n\in\N$ and all~$X=[X_{ij}]_{i\in I,j\in J}$ with~$X_{ij}\in M_n$, as in Lemma~\ref{app:moment}. We first choose coordinates in which the inner product factors into a row factor, a column factor and a signed vertical distance from a point to a line.
+
+For each pair~$(\xi,\eta)\in\mathbb S^2\times\mathbb S^2$ choose an orthonormal basis in which~$\eta_1>0$ and~$\xi_3>0$. Indeed, choose the first vector to have positive inner product with~$\eta$ and to be nonparallel to~$\xi$, and take the third vector in the direction of the projection of~$\xi$ onto the orthogonal complement of the first. By continuity, $\xi_3$ and~$\eta_1$ have a common positive lower bound on some product neighborhood of~$(\xi,\eta)$. Choose a finite cover by such products~$U_k\times V_k$ and let~$c>0$ be the minimum of the finitely many lower bounds. We group rows according to the sets~$\{k:\xi_i\in U_k\}$ and columns according to~$\{k:\eta_j\in V_k\}$. Each resulting rectangle~$I_a\times J_d$ lies in one chart, in the sense that for some~$k$ we have~$\xi_i\in U_k$ for all~$i\in I_a$ and~$\eta_j\in V_k$ for all~$j\in J_d$. The number of rectangles is bounded in terms of the cover alone.
+
+Fix~$I_a\times J_d$. In the basis for its chart, write~$\xi_{ik}$ and~$\eta_{jk}$ for the coordinates of~$\xi_i,\eta_j$, $1\le k\le3$. For~$i\in I_a$, $j\in J_d$ we have~$\xi_{i3},\eta_{j1}\ge c$. Put
+\begin{equation*}
+ \alpha_i=\log\xi_{i3},\quad
+ y_i=\frac{\xi_{i1}}{\xi_{i3}},\quad s_i=-\frac{\xi_{i2}}{\xi_{i3}},
+ \qquad
+ \beta_j=\log\eta_{j1},\quad
+ z_j=-\frac{\eta_{j3}}{\eta_{j1}},\quad x_j=\frac{\eta_{j2}}{\eta_{j1}} .
+\end{equation*}
+Then
+\begin{equation*}
+ \langle\xi_i,\eta_j\rangle=e^{\alpha_i+\beta_j}(y_i-z_j-s_ix_j),
+ \qquad |s_i|,|x_j|\le c^{-1},\qquad 2\log c\le\alpha_i+\beta_j\le0 .
+\end{equation*}
+Thus~$y_i-z_j-s_ix_j$ is the height of the line~$y=y_i-s_i x$ at~$x=x_j$ minus the height of the point~$(x_j,z_j)$. To separate the scale~$e^{\alpha_i+\beta_j}$, take~$\omega\in C_c^\infty(\R)$ equal to one on~$[2\log c,0]$. The function~$q(\lambda,u)=\omega(\lambda)b(e^\lambda u)$ on~$\R^2$ is smooth and compactly supported. Its Fourier transform satisfies
+\begin{equation*}
+ |\widehat q(\rho,\tau)|\le\frac{C_b}{(1+\rho^2)(1+\tau^2)}
+ \qquad(\rho,\tau\in\R),
+\end{equation*}
+by applying the Fourier transform to~$(1-\partial_\lambda^2)(1-\partial_u^2)q$ and bounding the transform by~$\|(1-\partial_\lambda^2)(1-\partial_u^2)q\|_{L^1(\R^2)}$. As~$\omega(\alpha_i+\beta_j)=1$, we may apply Fourier inversion to~$q$ at~$(\alpha_i+\beta_j,A(y_i-z_j-s_ix_j))$. We obtain
+\begin{equation*}
+ b(A\langle\xi_i,\eta_j\rangle)
+ =\int_{\R^2}\widehat q(\rho,\tau)\,
+ e^{2\pi\mathrm i(\rho\alpha_i+\tau A y_i)}
+ e^{-2\pi\mathrm i\tau A s_i x_j}
+ e^{2\pi\mathrm i(\rho\beta_j-\tau A z_j)}\,d\rho\,d\tau .
+\end{equation*}
+Set~$Z=[b(A\langle\xi_i,\eta_j\rangle)X_{ij}]_{i\in I,j\in J}$. Let~$P_a,Q_d$ be the coordinate projections onto the row blocks indexed by~$I_a$ and the column blocks indexed by~$J_d$, respectively. Write~$X^{a,d}=[X_{ij}]_{i\in I_a,j\in J_d}$ and
+\begin{equation*}
+ Y_{ad}(\tau)=[e^{-2\pi\mathrm i\tau A s_i x_j}X_{ij}]_{i\in I_a,j\in J_d}\,.
+\end{equation*}
+The factors~$e^{2\pi\mathrm i(\rho\alpha_i+\tau A y_i)}$ and~$e^{2\pi\mathrm i(\rho\beta_j-\tau A z_j)}$ multiply~$Y_{ad}(\tau)$ on the left and right by diagonal unitaries, preserving its~$S^4$-norm. Applying the triangle inequality, integrating in~$\rho$ and using H\"older's inequality for~$\mu$, we obtain
+\begin{align*}
+ \|P_a Z Q_d\|_{S^4}
+ &\le \int_{\R^2}|\widehat q(\rho,\tau)|\,\|Y_{ad}(\tau)\|_{S^4}\,d\rho\,d\tau\\
+ &\le \pi^2 C_b\left(\int_\R\|Y_{ad}(\tau)\|_{S^4}^4\,d\mu(\tau)\right)^{1/4}.
+\end{align*}
+By~\eqref{app:momentbound} with~$M=c^{-1}$, we obtain~$\|P_aZQ_d\|_{S^4}\le C_b'(1+\log A)^{1/4}\|X^{a,d}\|_{S^4}$. Extending~$X^{a,d}$ by zero gives~$P_aXQ_d$, so~$\|X^{a,d}\|_{S^4}=\|P_aXQ_d\|_{S^4}\le\|X\|_{S^4}$. Summing over the rectangles gives
+\begin{equation*}
+ Z=\sum_{a,d}P_aZQ_d,\qquad
+ \|Z\|_{S^4}\le\sum_{a,d}\|P_aZQ_d\|_{S^4}
+ \le C_b'(1+\log A)^{1/4}\sum_{a,d}\|X^{a,d}\|_{S^4}\,.
+\end{equation*}
+The number of rectangles is independent of~$I,J,n,A$. Thus~$\|Z\|_{S^4}\le C_b(1+\log A)^{1/4}\|X\|_{S^4}$ uniformly in~$n$, which proves~\eqref{app:sphere}.
+\end{proof}
+
+For~$4/3\le p\le4$ set~$\alpha_p=|1/p-1/2|$. Since~$|b|\le1$, we have~$\|B_{v_A}\|_{\cb MS^2(\mathcal H)}\le1$ by the Hilbert--Schmidt kernel isometry at every matrix level. For~$2<p\le4$ we interpolate this inequality with~\eqref{app:sphere} on each amplified finite matrix. The parameter~$\theta$ given by~$1/p=(1-\theta)/2+\theta/4$ satisfies~$\theta/4=\alpha_p$. Thus~$\|B_{v_A}\|_{\cb MS^p(\mathcal H)}\le C_{b,p}(1+\log A)^{\alpha_p}$. For~$4/3\le p<2$, put~$p'=p/(p-1)$. Since~$B_{v_A}$ is real, trace duality on each finite restriction gives~$\|B_{v_A}\|_{\cb MS^p}=\|B_{v_A}\|_{\cb MS^{p'}}\le C_{b,p'}(1+\log A)^{\alpha_p}$, where~$\alpha_p=\alpha_{p'}$.
+
+\subsection{Planar tubes and the lower estimate}
+
+We recall de la Salle's test for a multiplier near orthogonality. For~$0<\delta<1$, an oriented~$\delta$-tube~$T$ in~$\R^2$ is the image of~$[0,1]\times(-\delta,\delta)$ by an affine isometry. Let~$u(T)$ be the unit vector from the image of~$(0,0)$ to that of~$(1,0)$ and write~$T^+=T+2u(T)$. Define
+\begin{equation*}
+ f_2(\delta)=\inf\frac{|\bigcup_{j=1}^N T_j|}{\sum_{j=1}^N|T_j|},
+\end{equation*}
+where~$|\cdot|$ denotes area and the infimum ranges over nonempty finite families of oriented~$\delta$-tubes with pairwise disjoint~$T_j^+$.
+
+Fix nonzero, nonnegative~$f,g\in C_c^\infty(\R)$ supported in~$(-1,0)$ and~$(1,2)$, respectively. Put~$\Upsilon=f*g^*$ with~$g^*(s)=g(-s)$. Fix~$p\in[4/3,4]\setminus\{2\}$. By de la Salle~\cite[Lemma~6.1 and the beginning of its proof in \S6.1]{Kakeya}, for~$v\in C([-1,1])$ with~$M_{B_v}$ bounded on~$S^p(\mathcal H)$, $r>0$ and~$0<\delta<1$,
+\begin{equation}\label{app:test}
+ \left|\int_\R v(-\sin(t/r))\,\widehat\Upsilon(t)\,dt\right|
+ \le C_p\|B_v\|_{MS^p(\mathcal H)}
+ \left(f_2(\delta)^{\alpha_p}+(r\delta^2)^{-1/3}\right).
+\end{equation}
+In~\eqref{app:test} the dimension is two and the angle is~$\pi/2$. The constant~$C_p$ may depend on~$f,g$. We use~$\Upsilon=f*g^*$ as in the proof of~\cite[Lemma~6.1]{Kakeya}. If~$\|B_v\|_{MS^p(\mathcal H)}>0$, we apply the lemma to~$v/\|B_v\|_{MS^p(\mathcal H)}$ and multiply by~$\|B_v\|_{MS^p(\mathcal H)}$. If~$\|B_v\|_{MS^p(\mathcal H)}=0$, then~$v=0$ by Proposition~\ref{prop:finite}.
+
+To apply~\eqref{app:test}, take~$A=\kappa r$ for a suitable fixed~$\kappa\ge1$. Since~$\widehat\Upsilon(0)=(\int f)(\int g)>0$, we can choose~$\kappa$ so that~$\Rea\widehat\Upsilon(t)>0$ on~$[-1/\kappa,1/\kappa]$. By dominated convergence,
+\begin{equation*}
+ \int_\R b(-\kappa r\sin(t/r))\widehat\Upsilon(t)\,dt
+ \longrightarrow
+ \int_\R b(-\kappa t)\widehat\Upsilon(t)\,dt
+ \qquad(r\to\infty).
+\end{equation*}
+Indeed, $|b(-\kappa r\sin(t/r))|\le1$ and~$\widehat\Upsilon\in L^1(\R)$. The real part of~$\int_\R b(-\kappa t)\widehat\Upsilon(t)\,dt$ is positive since~$b(-\kappa t)\ge0$, vanishes for~$|t|\ge1/\kappa$ and equals one for~$|t|\le1/(2\kappa)$. By~\eqref{app:test} with~$v=v_{\kappa r}$, there are~$c_0>0$ and~$r_0>1$ such that for~$r\ge r_0$ and~$0<\delta<1$,
+\begin{equation}\label{app:two}
+ c_0\le C_p\|B_{v_{\kappa r}}\|_{MS^p(\mathcal H)}
+ \left(f_2(\delta)^{\alpha_p}+(r\delta^2)^{-1/3}\right).
+\end{equation}
+
+At~$p=4$, combining~\eqref{app:two} with~\eqref{app:sphere} gives the classical lower bound for~$f_2(\delta)$ recorded in~\cite[(2.2)]{Kakeya}. Conversely, the upper bound~\eqref{app:tubeupper} for~$f_2(\delta)$ will yield the lower bound for~$\|B_{v_A}\|_{MS^p(\mathcal H)}$ in~\eqref{app:asymptotic} for~$p\ne2$.
+
+\begin{corollary}\label{app:planar}
+For some~$c>0$ and all sufficiently small~$\delta>0$, every family as in the definition of~$f_2(\delta)$ satisfies
+\begin{equation*}
+ \left|\bigcup_{j=1}^N T_j\right|
+ \ge \frac{c}{\log(1/\delta)}\sum_{j=1}^N|T_j| .
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+For~$p=4$ choose~$r=\delta^{-3}$ in~\eqref{app:two}. Then~$(r\delta^2)^{-1/3}=\delta^{1/3}$ decays faster than any negative power of~$\log(1/\delta)$. Since~$\alpha_4=1/4$, for all sufficiently small~$\delta>0$ we obtain
+\begin{equation*}
+ c_0\le C_b(1+\log\kappa+3\log(1/\delta))^{1/4}
+ \big(f_2(\delta)^{1/4}+\delta^{1/3}\big)
+\end{equation*}
+by~\eqref{app:sphere}. For sufficiently small~$\delta$ we have~$C_b(1+\log\kappa+3\log(1/\delta))^{1/4}\delta^{1/3}\le c_0/2$. Subtracting and taking fourth powers gives
+\begin{equation*}
+ f_2(\delta)\ge\frac{(c_0/(2C_b))^4}{1+\log\kappa+3\log(1/\delta)}
+ \ge\frac{c}{\log(1/\delta)}\,,
+\end{equation*}
+which proves the assertion by the definition of~$f_2$.
+\end{proof}
+
+Conversely, the planar construction of Keich~\cite{KeichKakeya} gives
+\begin{equation}\label{app:tubeupper}
+ f_2(\delta)\le C/\log(1/\delta)\qquad(0<\delta<\delta_1)
+\end{equation}
+for some~$\delta_1\in(0,1)$, as recorded in~\cite[(2.2)]{Kakeya}. This is also the case~$d=2$, $\alpha=1$ of Fern\'andez-Delgado and de la Salle~\cite[Theorem~1.4]{FernandezDelgadoDelaSalle}, where the translation distance is~$1+\alpha$.
+
+\begin{proof}[Proof of Proposition~\ref{app:sharp}]
+For~$4/3\le p\le4$, duality and interpolation applied to Lemma~\ref{app:upper} give
+\begin{equation*}
+ \|B_{v_A}\|_{MS^p(\mathcal H)}\le\|B_{v_A}\|_{\cb MS^p(\mathcal H)}
+ \le C_{b,p}(1+\log A)^{\alpha_p}\,.
+\end{equation*}
+By Proposition~\ref{prop:finite}, for any orthogonal pair~$\xi,\eta\in\sph$ we have~$\|B_{v_A}\|_{MS^p(\mathcal H)}\ge |B_{v_A}(\xi,\eta)|=v_A(0)=1$. This proves~\eqref{app:asymptotic} at~$p=2$.
+
+For~$p\in[4/3,4]\setminus\{2\}$ we take $r=A/\kappa$ and~$\delta=r^{-1/3}$. For sufficiently large~$A$ we have~$r\ge r_0$ and~$\delta<\delta_1$. By~\eqref{app:two} and~\eqref{app:tubeupper},
+\begin{equation*}
+ c_0\le C_p\|B_{v_A}\|_{MS^p(\mathcal H)}
+ \left((3C/\log r)^{\alpha_p}+r^{-1/9}\right).
+\end{equation*}
+Since~$r^{-1/9}(\log r)^{\alpha_p}\to0$ and~$\log r=\log A-\log\kappa$, we obtain for all sufficiently large~$A$
+\begin{equation*}
+ \|B_{v_A}\|_{MS^p(\mathcal H)}
+ \ge\frac{c_0/C_p}{(3C/\log r)^{\alpha_p}+r^{-1/9}}
+ \ge c_{b,p}(1+\log A)^{\alpha_p}\,.
+\end{equation*}
+On the remaining bounded interval of~$A\ge1$, the estimate~$\|B_{v_A}\|_{MS^p(\mathcal H)}\ge1$ gives the same conclusion after decreasing~$c_{b,p}$. This proves~\eqref{app:asymptotic}.
+\end{proof}
+
+\subsection*{Acknowledgement}
+During the preparation of the manuscript,
+the authors used ChatGPT for assistance. The authors take responsibility for the mathematical arguments and the final content of the paper.
+
+\AddToHook{cmd/bibitem/before}{\rightskip=0pt plus 2em\relax}
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}
